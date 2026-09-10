@@ -1,0 +1,42 @@
+{
+  "name": "rifat-pulock-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "predev": "node scripts/generate-resume.mjs",
+    "dev": "next dev",
+    "prebuild": "node scripts/generate-resume.mjs",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "typecheck": "next typegen && tsc --noEmit",
+    "test": "node --import tsx --test tests/*.test.ts",
+    "test:e2e": "playwright test",
+    "media:upload": "node --env-file-if-exists=.env.local scripts/upload-photo.mjs"
+  },
+  "dependencies": {
+    "next": "16.3.4",
+    "next-cloudinary": "^6.18.8",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.10.0",
+    "@fontsource-variable/dm-sans": "^5.2.0",
+    "@fontsource-variable/newsreader": "^5.2.0",
+    "@playwright/test": "^1.55.0",
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "esbuild": "^0.28.2",
+    "eslint": "^9.39.0",
+    "eslint-config-next": "16.3.4",
+    "pdf-lib": "^1.17.1",
+    "prettier": "^3.9.6",
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.0"
+  }
+}

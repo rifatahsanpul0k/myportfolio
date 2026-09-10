@@ -1,0 +1,588 @@
+{
+    "schema_version": "1.0",
+    "purpose": "Source-of-truth content dataset for designing Md. Rifat Ahasan Pulock's software engineering and AI/ML portfolio.",
+    "generated_on": "2026-09-09",
+    "data_policy": {
+        "rule": "Do not invent missing metrics, employment, awards, live URLs, research publications, project ownership claims, or certifications.",
+        "github_verified_fields": "Derived from the authenticated GitHub account and repository contents inspected during this portfolio extraction.",
+        "user_context_fields": "Previously supplied or confirmed by the user in this project; these are separated from GitHub-derived technical evidence.",
+        "null_meaning": "Information was not established strongly enough to publish."
+    },
+    "identity": {
+        "full_name": "Md. Rifat Ahasan Pulock",
+        "display_name": "Rifat Pulock",
+        "github_username": "rifatahsanpul0k",
+        "github_profile": "https://github.com/rifatahsanpul0k",
+        "github_email": "pulok.github@gmail.com",
+        "professional_email": "rifatahsan39@gmail.com",
+        "linkedin": "https://www.linkedin.com/in/rifatahsanpulock",
+        "location": "Dhaka, Bangladesh",
+        "phone": "+880 1568-544903",
+        "profile_photo": null,
+        "resume_url": null,
+        "source": {
+            "github_identity": "verified",
+            "professional_email_phone_linkedin_location": "user_context"
+        }
+    },
+    "positioning": {
+        "recommended_primary_title": "Backend Engineer",
+        "recommended_secondary_title": "Software Engineer",
+        "alternate_titles": [
+            "Java / Spring Boot Developer",
+            "Software Engineer"
+        ],
+        "headline_options": [
+            "I build reliable backend systems and full-stack products.",
+            "Building production-minded software with clean backend architecture.",
+            "Backend engineering, real-time systems, and practical full-stack development."
+        ],
+        "recommended_headline": "I build reliable backend systems and full-stack products.",
+        "short_about": "Computer Science and Engineering undergraduate focused on Java/Spring Boot backend development, real-time systems, and full-stack software engineering. My work spans production-minded APIs, PostgreSQL-backed applications, WebSocket systems, AI-enabled e-commerce, and interactive ML applications.",
+        "availability": "Open to internships, junior engineering roles, and research opportunities.",
+        "target_roles": [
+            "Backend Engineer",
+            "Java / Spring Boot Engineer",
+            "Software Engineer",
+            "Full-Stack Engineer",
+            "Cloud / DevOps Engineer"
+        ]
+    },
+    "education": {
+        "institution": "United International University",
+        "degree": "BSc in Computer Science and Engineering",
+        "start": "2023-01",
+        "expected_graduation": "2027-02",
+        "cgpa": "3.06 / 4.00",
+        "location": "Dhaka, Bangladesh",
+        "relevant_coursework": [
+            "Data Structures & Algorithms",
+            "Object-Oriented Programming",
+            "Software Engineering",
+            "Operating Systems",
+            "Artificial Intelligence",
+            "Machine Learning",
+            "Data Mining",
+            "Digital Image Processing",
+            "Linear Algebra"
+        ],
+        "activities": [
+            "UIU Robotics",
+            "Competitive Programming"
+        ],
+        "source": "user_context"
+    },
+    "certifications": [
+        {
+            "name": "Neural Networks and Deep Learning",
+            "issuer": "DeepLearning.AI",
+            "issued": "2026-05",
+            "credential_id": "JDSMSGZE6050"
+        },
+        {
+            "name": "Supervised Machine Learning: Regression and Classification",
+            "issuer": "DeepLearning.AI",
+            "issued": "2026-03",
+            "credential_id": "HYA64D9EOONE"
+        },
+        {
+            "name": "NodeJS Masterclass (Express, MongoDB, OpenAI)",
+            "issuer": "Udemy",
+            "issued": "2024-11",
+            "credential_id": "UC-7354ce18-fec3-4eee-9184-fd8ada16e570"
+        },
+        {
+            "name": "Master Git and Github - Beginner to Expert",
+            "issuer": "Udemy",
+            "issued": "2024-07",
+            "credential_id": "UC-16db975c-e53a-49bf-b954-f8755bd5a3a6"
+        }
+    ],
+    "skills": {
+        "languages": [
+            "Java",
+            "Python",
+            "JavaScript",
+            "SQL",
+            "C",
+            "C++"
+        ],
+        "backend": [
+            "Spring Boot",
+            "Spring Data JPA",
+            "Hibernate",
+            "REST APIs",
+            "Spring Security",
+            "JWT",
+            "WebSocket",
+            "STOMP",
+            "Node.js",
+            "Express"
+        ],
+        "frontend": [
+            "React",
+            "Next.js",
+            "Redux Toolkit",
+            "Tailwind CSS",
+            "Vite"
+        ],
+        "databases": [
+            "PostgreSQL",
+            "MySQL"
+        ],
+        "ai_ml": [
+            "PyTorch",
+            "scikit-learn",
+            "NumPy",
+            "pandas",
+            "PCA"
+        ],
+        "generative_ai": [
+            "Google Gemini API integration",
+            "Natural-language product search",
+            "LLM concepts",
+            "RAG concepts",
+            "Embeddings",
+            "Vector Search",
+            "Agentic AI concepts",
+            "MCP"
+        ],
+        "devops_and_tooling": [
+            "Docker",
+            "Git",
+            "GitHub",
+            "GitHub Actions",
+            "Flyway",
+            "Testcontainers",
+            "Railway",
+            "Vercel",
+            "Jupyter"
+        ],
+        "testing_and_quality": [
+            "Spring Boot testing",
+            "Integration testing",
+            "Testcontainers",
+            "Linting",
+            "Type checking",
+            "API validation",
+            "Database migrations"
+        ]
+    },
+    "featured_projects": [
+        {
+            "id": "eid-cricket-fest",
+            "priority": 1,
+            "name": "Eid Cricket Fest",
+            "category": [
+                "Backend Engineering",
+                "Full Stack",
+                "Real-Time Systems"
+            ],
+            "portfolio_label": "Real-Time Tournament Platform",
+            "github": "https://github.com/rifatahsanpul0k/eid-cricket-fest",
+            "visibility": "public",
+            "status": "active_repository",
+            "summary": "A production-minded cricket tournament platform supporting tournament management and live scoring through a Java/Spring Boot backend and Next.js frontend.",
+            "problem": "Provide a unified platform for managing tournaments, teams, drafts, fixtures, live cricket scoring, scorecards, standings, awards, and player history while keeping live match clients synchronized.",
+            "features": [
+                "Tournament management",
+                "Teams and player drafts",
+                "Fixtures",
+                "Live cricket scoring",
+                "Scorecards",
+                "Standings",
+                "Awards",
+                "Player history",
+                "JWT-based authentication",
+                "Live WebSocket/STOMP updates",
+                "Swagger/OpenAPI in development",
+                "Health, readiness, and liveness endpoints"
+            ],
+            "architecture": {
+                "frontend": "Next.js public frontend",
+                "backend": "Spring Boot 4.1.1 / Java 25",
+                "database": "PostgreSQL",
+                "database_migrations": "Flyway",
+                "realtime": "WebSocket/STOMP",
+                "authentication": "JWT",
+                "testing": "Backend unit/integration testing with Testcontainers",
+                "containers": "Docker",
+                "ci": "GitHub Actions"
+            },
+            "stack": [
+                "Java 25",
+                "Spring Boot 4.1.1",
+                "PostgreSQL",
+                "Spring Data JPA",
+                "Hibernate",
+                "Flyway",
+                "JWT",
+                "WebSocket",
+                "STOMP",
+                "Testcontainers",
+                "Docker",
+                "Next.js",
+                "GitHub Actions"
+            ],
+            "technical_highlights": [
+                "Integration tests start PostgreSQL automatically through Testcontainers.",
+                "Live match updates are published on /topic/matches/{matchId}.",
+                "Live payloads carry inningsId and scoreRevision so clients can ignore stale messages.",
+                "Revision ordering resets when the current innings changes, reducing stale real-time state problems.",
+                "Backend exposes actuator health, readiness, and liveness endpoints.",
+                "Repository includes deployment notes and CI workflows."
+            ],
+            "technical_challenges_for_case_study": [
+                {
+                    "challenge": "Real-time state consistency",
+                    "solution": "Use WebSocket/STOMP payload revisions per innings so clients can reject stale score updates.",
+                    "confidence": "github_verified"
+                },
+                {
+                    "challenge": "Repeatable database integration testing",
+                    "solution": "Run integration tests against automatically provisioned PostgreSQL containers using Testcontainers.",
+                    "confidence": "github_verified"
+                },
+                {
+                    "challenge": "Schema evolution",
+                    "solution": "Use Flyway database migrations instead of relying on unmanaged schema changes.",
+                    "confidence": "github_verified"
+                }
+            ],
+            "suggested_portfolio_copy": {
+                "card": "Real-time cricket tournament software built with Spring Boot, PostgreSQL, JWT, WebSocket/STOMP, Flyway, Testcontainers, Docker, and Next.js.",
+                "case_study_intro": "Eid Cricket Fest is my strongest backend systems project. It combines persistent tournament data with real-time scoring, authenticated APIs, database migrations, integration testing, health checks, and CI-oriented development."
+            },
+            "live_url": null,
+            "screenshots": [],
+            "measurable_results": [],
+            "needs_user_input": [
+                "Production/live URL if deployed",
+                "Best screenshots",
+                "Your exact individual responsibilities if this was a team project",
+                "Any real user/team/tournament usage numbers"
+            ]
+        },
+        {
+            "id": "shopyonline",
+            "priority": 2,
+            "name": "ShopyOnline",
+            "category": [
+                "Full Stack",
+                "E-Commerce",
+                "AI Integration"
+            ],
+            "portfolio_label": "AI-Powered E-Commerce Platform",
+            "github": "https://github.com/rifatahsanpul0k/ShopyOnline",
+            "visibility": "public",
+            "status": "active_repository",
+            "summary": "An AI-powered PERN e-commerce application using Google Gemini for natural-language product search, PostgreSQL for relational data, Stripe for payments, and React for the customer and admin interfaces.",
+            "problem": "Build a full e-commerce experience with flexible product discovery, secure authentication, payment reliability, analytics, reviews, and AI-assisted natural-language product search.",
+            "features": [
+                "Google Gemini natural-language product search",
+                "Advanced product filtering",
+                "Pagination",
+                "Stripe payment integration",
+                "Verified user reviews",
+                "Analytics dashboard",
+                "JWT authentication",
+                "Persistent login",
+                "Cloudinary integration",
+                "Responsive React/Tailwind UI"
+            ],
+            "architecture": {
+                "pattern": "PERN stack",
+                "frontend": "React 19 + Vite + Redux Toolkit + React Router + Tailwind CSS",
+                "backend": "Node.js + Express 5",
+                "database": "PostgreSQL through node-postgres",
+                "authentication": "bcrypt + JWT + HTTPOnly token cookie; client also uses token for Axios interceptor flow",
+                "payments": "Stripe PaymentIntents + Stripe Elements",
+                "ai": "Google Gemini 2.0 Flash generateContent API",
+                "media": "Cloudinary",
+                "analytics": "Recharts"
+            },
+            "stack": [
+                "React 19",
+                "Redux Toolkit",
+                "Vite",
+                "Tailwind CSS",
+                "Axios",
+                "Node.js",
+                "Express 5",
+                "PostgreSQL",
+                "JWT",
+                "bcrypt",
+                "Stripe",
+                "Cloudinary",
+                "Recharts",
+                "Google Gemini"
+            ],
+            "technical_highlights": [
+                "Backend builds parameterized SQL WHERE clauses dynamically from active price, category, availability, rating, and text filters.",
+                "Filtering performs a COUNT query for pagination followed by a parameterized SELECT with LIMIT/OFFSET.",
+                "Stripe PaymentIntent handling reuses valid intents instead of blindly creating new ones.",
+                "Payment logic reconciles Stripe state with local database state when a client or network interruption leaves the DB stale.",
+                "Card information is handled by Stripe Elements and does not pass through the application server.",
+                "Authentication hashes passwords with bcrypt and issues JWTs.",
+                "Google Gemini is called from the backend for AI recommendation/natural-language search functionality."
+            ],
+            "technical_challenges_for_case_study": [
+                {
+                    "challenge": "Combinatorial filtering",
+                    "solution": "Build the SQL WHERE clause dynamically while preserving parameterized queries and pagination.",
+                    "confidence": "github_verified"
+                },
+                {
+                    "challenge": "Duplicate or inconsistent payments",
+                    "solution": "Use reusable Stripe PaymentIntents and reconcile local payment/order state with Stripe before creating a replacement intent.",
+                    "confidence": "github_verified"
+                },
+                {
+                    "challenge": "Natural-language product discovery",
+                    "solution": "Integrate Google Gemini into the backend recommendation/search flow.",
+                    "confidence": "github_verified"
+                }
+            ],
+            "suggested_portfolio_copy": {
+                "card": "AI-powered PERN e-commerce platform with Gemini search, secure JWT authentication, resilient Stripe payments, dynamic PostgreSQL filtering, analytics, and verified reviews.",
+                "case_study_intro": "ShopyOnline shows my full-stack and product-engineering range: React/Redux on the client, Express/PostgreSQL on the server, Gemini for natural-language discovery, and defensive Stripe payment logic for real-world failure cases."
+            },
+            "live_url": null,
+            "screenshots": [],
+            "measurable_results": [],
+            "needs_user_input": [
+                "Live deployment URL if available",
+                "Best product/admin/payment screenshots",
+                "Whether the project was individual or collaborative",
+                "Any dataset/catalog size or user testing numbers"
+            ]
+        },
+        {
+            "id": "heart-disease-ml",
+            "priority": 4,
+            "name": "Heart Disease Prediction & Analysis",
+            "category": [
+                "Machine Learning",
+                "Data Application"
+            ],
+            "portfolio_label": "Interactive ML Prediction App",
+            "github": "https://github.com/rifatahsanpul0k/heart_desease_data_analysis",
+            "visibility": "public",
+            "summary": "A Streamlit-based machine-learning application that loads a trained heart-disease model, accepts patient features, predicts class and probability, and presents risk information through an interactive interface.",
+            "stack": [
+                "Python",
+                "Streamlit",
+                "pandas",
+                "NumPy",
+                "scikit-learn",
+                "Matplotlib",
+                "Plotly",
+                "joblib"
+            ],
+            "technical_highlights": [
+                "Repository includes a serialized optimized model, feature metadata, and the interactive Streamlit application.",
+                "Application uses model.predict and model.predict_proba to generate both a class prediction and percentage risk probability.",
+                "UI exposes model metadata including model type, accuracy, and feature count when loaded."
+            ],
+            "measurable_results": [
+                {
+                    "metric": "accuracy",
+                    "value": null,
+                    "reason": "The value is stored in binary model metadata and was not established from readable GitHub source during this pass."
+                }
+            ],
+            "suggested_portfolio_copy": {
+                "card": "Interactive Streamlit ML application for heart-disease risk prediction using a trained scikit-learn model and probability-based output.",
+                "case_study_intro": "This project demonstrates the full path from a trained machine-learning artifact to an interactive user-facing prediction application."
+            },
+            "live_url": null,
+            "screenshots": [],
+            "needs_user_input": [
+                "Actual model type",
+                "Verified accuracy/precision/recall/F1",
+                "Dataset source",
+                "Live Streamlit URL if deployed",
+                "Screenshots"
+            ]
+        }
+    ],
+    "secondary_projects": [
+        {
+            "name": "machine-learning",
+            "github": "https://github.com/rifatahsanpul0k/machine-learning",
+            "type": "Learning / notebook repository",
+            "verified_contents": [
+                "Titanic dataset",
+                "Jupyter notebook"
+            ],
+            "portfolio_recommendation": "Do not feature above the stronger research and ML application projects."
+        },
+        {
+            "name": "CompetitiveProgramming",
+            "github": "https://github.com/rifatahsanpul0k/CompetitiveProgramming",
+            "type": "Algorithms / competitive programming",
+            "portfolio_recommendation": "Use as evidence of algorithm practice, not as a featured project."
+        },
+        {
+            "name": "backend-learn",
+            "github": "https://github.com/rifatahsanpul0k/backend-learn",
+            "type": "Backend learning repository",
+            "verified_note": "Current inspected root is a small Node/JavaScript project rather than the newer Spring Boot AgroMarket project described in user context.",
+            "portfolio_recommendation": "Do not present this repository as AgroMarket."
+        },
+        {
+            "name": "rifatahsanpul0k.github.io",
+            "github": "https://github.com/rifatahsanpul0k/rifatahsanpul0k.github.io",
+            "type": "Current portfolio source",
+            "portfolio_recommendation": "Use as implementation target, not as a featured engineering case study unless the redesign itself becomes substantial."
+        }
+    ],
+    "engineering_strengths_supported_by_projects": [
+        {
+            "strength": "Backend architecture",
+            "evidence": [
+                "Spring Boot layered backend in Eid Cricket Fest",
+                "Express/PostgreSQL backend in ShopyOnline"
+            ]
+        },
+        {
+            "strength": "Real-time systems",
+            "evidence": [
+                "WebSocket/STOMP live match updates",
+                "Revision-based stale-update handling"
+            ]
+        },
+        {
+            "strength": "Relational data and database engineering",
+            "evidence": [
+                "PostgreSQL in Eid Cricket Fest",
+                "Dynamic parameterized SQL and cascading relational logic in ShopyOnline",
+                "Flyway migrations"
+            ]
+        },
+        {
+            "strength": "Authentication and application security",
+            "evidence": [
+                "JWT in Eid Cricket Fest",
+                "bcrypt/JWT/HTTPOnly cookie workflow in ShopyOnline"
+            ]
+        },
+        {
+            "strength": "External service integration",
+            "evidence": [
+                "Stripe PaymentIntents",
+                "Google Gemini API",
+                "Cloudinary"
+            ]
+        },
+        {
+            "strength": "Testing and production-minded workflows",
+            "evidence": [
+                "Testcontainers PostgreSQL integration testing",
+                "GitHub Actions CI",
+                "Health/readiness/liveness endpoints",
+                "Frontend lint/typecheck/build checks"
+            ]
+        },
+        {
+            "strength": "Machine-learning research",
+            "evidence": [
+                "Multiple clustering evaluation metrics",
+                "Heart-disease prediction app"
+            ]
+        }
+    ],
+    "recommended_portfolio_information_architecture": {
+        "navigation": [
+            "Home",
+            "Work",
+            "Research",
+            "About",
+            "Resume",
+            "Contact"
+        ],
+        "home_sections": [
+            "Hero",
+            "Selected Work",
+            "Engineering Focus",
+            "Research Highlight",
+            "Technical Stack",
+            "Education & Certifications",
+            "Contact CTA"
+        ],
+        "featured_project_order": [
+            "Eid Cricket Fest",
+            "ShopyOnline",
+            "Heart Disease Prediction & Analysis"
+        ],
+        "optional_project": null,
+        "design_priority": "Make project case studies and engineering decisions more prominent than decorative skill badges."
+    },
+    "design_content_guidance": {
+        "tone": [
+            "technical",
+            "precise",
+            "confident",
+            "early-career but serious",
+            "research-aware"
+        ],
+        "avoid": [
+            "Generic 'passionate developer' copy",
+            "Unverified GitHub commit counts",
+            "Fake years of experience",
+            "Calling conceptual LLM/RAG knowledge production experience",
+            "Overstating microservices/cloud production experience"
+        ],
+        "show_visually": [
+            "System architecture diagrams",
+            "WebSocket real-time flow",
+            "Stripe payment sequence",
+            "Gemini search flow",
+            "Selected code or database diagrams",
+            "Real screenshots rather than stock imagery"
+        ]
+    },
+    "known_missing_information": {
+        "high_priority": [
+            "Professional headshot/profile photo",
+            "Resume downloadable URL",
+            "Live deployment URLs for projects",
+            "Project screenshots",
+            "Exact individual contribution for collaborative/team projects",
+            "Verified quantitative outcomes"
+        ],
+        "medium_priority": [
+            "Codeforces/LeetCode profile URLs and ratings",
+            "Awards/hackathons",
+            "Testimonials",
+            "Open-source contributions outside owned repositories",
+            "Preferred portfolio visual style and color system"
+        ]
+    },
+    "repository_hygiene_before_portfolio_launch": [
+        {
+            "repository": "rifatahsanpul0k/heart_desease_data_analysis",
+            "issue": "No README was found during inspection.",
+            "action": "Add a README with dataset, model, metrics, screenshots, run instructions, and limitations."
+        },
+        {
+            "repository": "rifatahsanpul0k/rifatahsanpul0k",
+            "issue": "GitHub profile README is still the default template.",
+            "action": "Replace it with a concise professional GitHub profile README."
+        },
+        {
+            "repository": "rifatahsanpul0k/rifatahsanpul0k.github.io",
+            "issue": "Main-branch user.json still contains placeholder/fabricated portfolio content such as TechCorp, example email, fake education, fake certifications, and AI Task Manager.",
+            "action": "Do not let a new portfolio design consume the current main user.json as a trusted source. Replace it with this source-of-truth dataset."
+        }
+    ],
+    "source_repositories_inspected": [
+        "rifatahsanpul0k/eid-cricket-fest",
+        "rifatahsanpul0k/ShopyOnline",
+        "rifatahsanpul0k/heart_desease_data_analysis",
+        "rifatahsanpul0k/machine-learning",
+        "rifatahsanpul0k/backend-learn",
+        "rifatahsanpul0k/rifatahsanpul0k",
+        "rifatahsanpul0k/rifatahsanpul0k.github.io"
+    ]
+}

@@ -1,0 +1,43 @@
+# Dependencies and generated builds
+node_modules/
+.next/
+out/
+dist/
+next-env.d.ts
+*.tsbuildinfo
+public/resume.pdf
+
+# Test output and caches
+coverage/
+test-results/
+playwright-report/
+.cache/
+.turbo/
+
+# Local environment and deployment state
+.env*
+!.env.example
+!.env.production.example
+.vercel/
+.netlify/
+
+# Markdown documentation stays local, including README and deployment notes
+*.[mM][dD]
+
+# Agent tooling and repository graphs
+.codex/
+.agents/
+.claude/
+.cursor/
+.graphifyignore
+graphify-out/
+repomix-output.*
+
+# Editor, operating-system, and log files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*.log
