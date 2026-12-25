@@ -73,12 +73,22 @@ line(source.positioning.short_about);
 heading("EDUCATION");
 line(source.education.institution, { font: bold, size: 11 });
 line(source.education.degree);
-line(`2023 - February 2027 (expected) | CGPA: ${source.education.cgpa}`, {
+line("2023 - February 2027 (expected)", {
   color: muted,
 });
 line(`Coursework: ${source.education.relevant_coursework.join(", ")}`, {
   size: 9,
 });
+if (source.research?.length) {
+  heading("RESEARCH");
+  for (const paper of source.research) {
+    if (y < 120) newPage();
+    line(paper.title, { font: bold, size: 10.5, color: green });
+    line(`${paper.role} | ${paper.status}`, { size: 9, color: muted });
+    line(paper.summary, { size: 9 });
+    y -= 9;
+  }
+}
 heading("SELECTED ENGINEERING PROJECTS");
 for (const project of source.featured_projects) {
   if (y < 145) newPage();

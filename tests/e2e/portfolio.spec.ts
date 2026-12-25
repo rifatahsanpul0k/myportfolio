@@ -65,22 +65,25 @@ test("project filters and case studies preserve verified engineering content", a
   const removed = await page.goto("/work/shopyonline");
   expect(removed?.status()).toBe(404);
 });
-test("journey filters separate unknown dates and place selection works", async ({
+test("journey switches between Life Journey and Education without certifications", async ({
   page,
 }) => {
   await page.goto("/journey#mirinja");
   await expect(
-    page.getByRole("button", { name: "Mirinja Valley", exact: true }),
+    page.getByRole("button", { name: "Life Journey", exact: true }),
   ).toHaveAttribute("aria-pressed", "true");
+  await expect(
+    page.getByRole("heading", { name: "Mirinja Valley", exact: true }),
+  ).toBeVisible();
+  await expect(page.getByText("THE BANGLADESH NOTEBOOK")).toHaveCount(0);
   await expect(page.getByText("Undated", { exact: true })).toHaveCount(0);
   await expect(
-    page.getByRole("button", { name: "Places & travel" }),
-  ).toHaveCount(0);
-  await expect(
-    page.getByRole("button", { name: "Projects", exact: true }),
+    page.getByRole("button", { name: "Learning & credentials" }),
   ).toHaveCount(0);
   await page.getByRole("button", { name: "Education", exact: true }).click();
   await expect(page.getByText("Expected", { exact: true })).toBeVisible();
+  await expect(page.getByText("DeepLearning.AI")).toHaveCount(0);
+  await expect(page.getByText("Udemy")).toHaveCount(0);
 });
 test("empty photography page returns 404 and resume downloads", async ({
   page,

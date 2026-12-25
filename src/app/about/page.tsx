@@ -1,7 +1,13 @@
 import Link from "next/link";
 import { PageHeading } from "@/components/page-heading";
 import { Icon } from "@/components/icon";
-import { certifications, education, profile, skills } from "@/data/portfolio";
+import {
+  certifications,
+  education,
+  profile,
+  research,
+  skills,
+} from "@/data/portfolio";
 import { academicMilestones, hobbies, personalStories } from "@/data/personal";
 import { dateLabel, pageMetadata } from "@/lib/site";
 export const metadata = pageMetadata(
@@ -65,9 +71,6 @@ export default function AboutPage() {
                 {dateLabel(education.start)} —{" "}
                 {dateLabel(education.expected_graduation)} (expected)
               </div>
-              <p>
-                CGPA: <strong>{education.cgpa}</strong>
-              </p>
               <p>{education.activities.join(" · ")}</p>
               <Link href="/journey" className="text-link">
                 See the learning timeline <Icon name="arrow" size={16} />
@@ -80,10 +83,6 @@ export default function AboutPage() {
                   <li key={course}>{course}</li>
                 ))}
               </ul>
-              <p className="gallery-note">
-                Continuing interests: backend systems, artificial intelligence,
-                and machine learning.
-              </p>
               {academicMilestones.map((milestone) => (
                 <article key={milestone.title}>
                   <h3>{milestone.title}</h3>
@@ -93,8 +92,27 @@ export default function AboutPage() {
             </div>
           </div>
         </section>
+        <section className="content-section" id="research">
+          <p className="eyebrow">02 / RESEARCH</p>
+          <h2>
+            Research <em>& manuscripts.</em>
+          </h2>
+          <div className="certification-list">
+            {research.map((paper) => (
+              <article className="certification" key={paper.id}>
+                <span>{paper.role}</span>
+                <div>
+                  <h3>{paper.title}</h3>
+                  <p>{paper.status}</p>
+                  <p>{paper.summary}</p>
+                </div>
+                <span className="cert-issuer">Submitted</span>
+              </article>
+            ))}
+          </div>
+        </section>
         <section className="content-section" id="certifications">
-          <p className="eyebrow">02 / LEARNING BEYOND THE CLASSROOM</p>
+          <p className="eyebrow">03 / LEARNING BEYOND THE CLASSROOM</p>
           <h2>
             Small steps. <em>Lasting knowledge.</em>
           </h2>
@@ -127,13 +145,12 @@ export default function AboutPage() {
           </div>
         </section>
         <section className="content-section" id="skills">
-          <p className="eyebrow">03 / THE WORKING TOOLKIT</p>
+          <p className="eyebrow">04 / THE WORKING TOOLKIT</p>
           <h2>
             Tools with <em>a purpose.</em>
           </h2>
           <p className="section-lead">
-            The technologies behind the work, and the concepts I’m continuing to
-            explore. No arbitrary proficiency scores.
+            The technologies behind the work and the concepts I&apos;m exploring.
           </p>
           <div className="skills-grid">
             {skills.map((group) => (
@@ -145,7 +162,7 @@ export default function AboutPage() {
           </div>
         </section>
         <section className="content-section" id="interests">
-          <p className="eyebrow">04 / LIFE BEYOND THE SCREEN</p>
+          <p className="eyebrow">05 / LIFE BEYOND THE SCREEN</p>
           <h2>
             Different interests.
             <br />

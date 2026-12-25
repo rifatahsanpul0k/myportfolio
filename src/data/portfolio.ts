@@ -22,6 +22,7 @@ export const profile = {
   roles: source.positioning.target_roles,
 };
 export const education = source.education;
+export const research = source.research;
 export const certifications = source.certifications;
 export const skills = [
   { name: "Languages", values: source.skills.languages },

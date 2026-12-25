@@ -54,7 +54,6 @@
         "degree": "BSc in Computer Science and Engineering",
         "start": "2023-01",
         "expected_graduation": "2027-02",
-        "cgpa": "3.06 / 4.00",
         "location": "Dhaka, Bangladesh",
         "relevant_coursework": [
             "Data Structures & Algorithms",
@@ -566,5 +565,15 @@
         "rifatahsanpul0k/backend-learn",
         "rifatahsanpul0k/rifatahsanpul0k",
         "rifatahsanpul0k/rifatahsanpul0k.github.io"
+    ],
+    "research": [
+        {
+            "id": "dualgate-dec",
+            "title": "DualGate-DEC: Spot-Adaptive Gating and Deep Embedding Clustering for Spatial Multi-Omics Domain Identification",
+            "role": "Co-Author",
+            "venue": "Bioinformatics, Oxford University Press",
+            "status": "Manuscript submitted to Bioinformatics, Oxford University Press.",
+            "summary": "This is a bioinformatics methods research paper presenting an unsupervised deep-learning approach for identifying tissue domains by integrating spatial multi-omics data."
+        }
     ]
 }

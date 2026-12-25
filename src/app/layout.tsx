@@ -27,6 +27,7 @@ const editorialFont = localFont({
   ],
   variable: "--font-editorial",
   display: "swap",
+  preload: false,
 });
 
 export const metadata: Metadata = {

@@ -6,6 +6,7 @@ import {
   education,
   profile,
   projects,
+  research,
   skills,
 } from "@/data/portfolio";
 import { dateLabel, pageMetadata } from "@/lib/site";
@@ -22,7 +23,7 @@ export default function ResumePage() {
         label="THE CONCISE EDITION"
         title="The story,"
         emphasis="at a glance."
-        description="A practical overview of my engineering work and education. Keep a copy, or explore the longer stories across the site."
+        description="Engineering work, research, education, and certifications."
       />
       <div className="wrap resume-wrap">
         <div className="resume-actions">
@@ -58,12 +59,23 @@ export default function ResumePage() {
               {education.degree}
               <br />
               {dateLabel(education.start)} —{" "}
-              {dateLabel(education.expected_graduation)} (expected) · CGPA{" "}
-              {education.cgpa}
+              {dateLabel(education.expected_graduation)} (expected)
             </p>
             <p>
               Relevant coursework: {education.relevant_coursework.join(", ")}
             </p>
+          </section>
+          <section>
+            <h2>Research</h2>
+            {research.map((paper) => (
+              <article key={paper.id}>
+                <h3>{paper.title}</h3>
+                <p>
+                  <strong>{paper.role}</strong> · {paper.status}
+                </p>
+                <p>{paper.summary}</p>
+              </article>
+            ))}
           </section>
           <section>
             <h2>Selected engineering projects</h2>

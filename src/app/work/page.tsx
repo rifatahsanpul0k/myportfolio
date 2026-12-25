@@ -1,10 +1,10 @@
 import { PageHeading } from "@/components/page-heading";
 import { WorkExplorer } from "@/components/work-explorer";
-import { projects, strengths } from "@/data/portfolio";
+import { projects, research, strengths } from "@/data/portfolio";
 import { pageMetadata } from "@/lib/site";
 export const metadata = pageMetadata(
-  "Engineering work",
-  "Explore backend systems, AI-powered commerce, and interactive machine learning through detailed project case studies.",
+  "Engineering work & research",
+  "Explore backend systems, AI agents, and peer-reviewed research manuscripts.",
   "/work",
 );
 export default function WorkPage() {
@@ -15,11 +15,47 @@ export default function WorkPage() {
         label="THE ENGINEERING NOTEBOOK"
         title="Built to solve."
         emphasis="Designed to hold up."
-        description="Real-time state, relational data, resilient payments. A closer look at the software I build and the engineering decisions inside it."
+        description="Real-time state, AI operations, and spatial multi-omics research. A closer look at the systems I build and the papers I co-author."
       />
-      <section className="wrap work-list" aria-label="Engineering projects">
-        <WorkExplorer projects={projects} />
-      </section>
+      <div className="wrap">
+        <section
+          className="content-section work-research"
+          id="research"
+          aria-labelledby="research-heading"
+        >
+          <p className="eyebrow">01 / RESEARCH & MANUSCRIPTS</p>
+          <h2 id="research-heading">
+            Peer-reviewed <em>in progress.</em>
+          </h2>
+          <div className="certification-list">
+            {research.map((paper) => (
+              <article className="certification" key={paper.id}>
+                <span>{paper.role}</span>
+                <div>
+                  <h3>{paper.title}</h3>
+                  <p className="research-status">{paper.status}</p>
+                  <details className="disclosure">
+                    <summary>Read summary</summary>
+                    <p className="research-summary">{paper.summary}</p>
+                  </details>
+                </div>
+                <span className="cert-issuer">Submitted</span>
+              </article>
+            ))}
+          </div>
+        </section>
+        <section
+          className="content-section work-list"
+          id="projects"
+          aria-label="Engineering projects"
+        >
+          <p className="eyebrow">02 / ENGINEERING PROJECTS</p>
+          <h2>
+            Selected <em>systems.</em>
+          </h2>
+          <WorkExplorer projects={projects} />
+        </section>
+      </div>
       <section className="focus-section">
         <div className="wrap">
           <p className="eyebrow">THE THREAD THROUGH THE WORK</p>

@@ -1533,6 +1533,22 @@ main:focus {
 .filter-button:hover:not([aria-pressed="true"]) {
   background: var(--soft);
 }
+.work-research {
+  border-top: 0;
+  padding-top: var(--space-8);
+}
+.research-status {
+  color: var(--accent);
+  font-size: var(--text-small);
+  font-weight: 500;
+  margin-bottom: var(--space-2);
+}
+.research-summary {
+  font-size: var(--text-small);
+  line-height: var(--leading-body);
+  max-width: 65ch;
+  margin: 0;
+}
 .work-list {
   padding-bottom: var(--space-20);
 }
@@ -3779,6 +3795,383 @@ button[aria-busy="true"] {
     gap: var(--space-6);
   }
 }
+/* Compact mobile density demo (phones <= 760px only) */
+@media (max-width: 47.5rem) {
+  /* Slim header & tighter container margins */
+  .site-header {
+    min-height: 3.25rem;
+  }
+  .header-inner {
+    min-height: 3.25rem;
+  }
+  .wordmark {
+    font-size: 1.15rem;
+  }
+  .wrap {
+    padding-left: var(--space-4);
+    padding-right: var(--space-4);
+  }
+
+  /* Compact hero so intro + CTA + drawers fit above the fold (match .home-page specificity) */
+  .home-page .hero,
+  .hero {
+    padding: var(--space-3) var(--space-4) var(--space-4);
+    gap: 0;
+  }
+  .home-page .hero-intro,
+  .hero-intro {
+    font-size: 0.7rem;
+    margin-bottom: var(--space-1);
+  }
+  .home-page .hero h1,
+  .hero h1 {
+    font-size: clamp(1.7rem, 7vw, 2.15rem);
+    line-height: 1.06;
+    margin-bottom: var(--space-2);
+  }
+  .home-page .hero-description,
+  .hero-description {
+    font-size: 0.88rem;
+    line-height: 1.42;
+    margin: var(--space-1) 0 var(--space-3);
+  }
+  .home-page .hero-actions,
+  .hero-actions {
+    gap: var(--space-2);
+    margin: 0;
+  }
+  .hero-actions .button,
+  .button {
+    min-height: 44px;
+    padding: 0.4rem 0.85rem;
+    font-size: 0.86rem;
+    transition:
+      background-color 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+      color 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .home-page .hero-footnote,
+  .hero-footnote {
+    font-size: 0.76rem;
+    margin-top: var(--space-2);
+    gap: var(--space-2);
+  }
+  .home-page .hero-journal,
+  .hero-journal,
+  .home-page .identity-strip,
+  .identity-strip {
+    display: none;
+  }
+
+  /* Compact home drawer system with smooth reveal */
+  .home-chapters-intro {
+    padding: var(--space-3) var(--space-4) var(--space-1);
+  }
+  .home-chapters-intro .eyebrow {
+    font-size: 0.68rem;
+    margin-bottom: 0;
+  }
+  .home-chapters-intro p:last-child {
+    font-size: 0.84rem;
+    margin: 0;
+  }
+  .home-chapter-toggle {
+    padding: 0.65rem var(--space-4);
+    gap: var(--space-3);
+    transition: background-color 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .home-chapter-indicator {
+    font-size: 1.15rem;
+    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .home-chapter[data-expanded="true"] .home-chapter-indicator {
+    transform: rotate(45deg);
+  }
+  .home-chapter-content {
+    padding-bottom: var(--space-4);
+  }
+  .home-chapter[data-expanded="true"] .home-chapter-content {
+    animation: mobile-drawer-reveal 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .home-chapter-content .section,
+  .home-chapter-content .journey-preview,
+  .home-chapter-content .life-section {
+    padding-top: var(--space-3);
+    padding-bottom: var(--space-3);
+  }
+  .home-chapter-content .learning-preview {
+    padding-top: var(--space-4);
+  }
+  .home-chapter-label > span:first-child {
+    font-size: 0.98rem;
+  }
+  .home-chapter-description {
+    font-size: 0.8rem;
+    line-height: 1.3;
+    margin-top: 2px;
+  }
+
+  /* Compact inner page headings & section headings — eliminate header gap */
+  .page-heading {
+    padding-top: var(--space-4);
+    padding-bottom: var(--space-3);
+  }
+  .page-heading .eyebrow {
+    font-size: 0.68rem;
+    margin-bottom: var(--space-1);
+  }
+  .page-heading h1 {
+    font-size: clamp(1.6rem, 6.4vw, 1.95rem);
+    line-height: 1.08;
+    margin-bottom: var(--space-1);
+  }
+  .page-heading p:not(.eyebrow) {
+    font-size: 0.86rem;
+    line-height: 1.4;
+    margin: 0;
+  }
+  .content-section {
+    padding: var(--space-4) 0;
+  }
+  .content-section h2,
+  .section h2,
+  .journey-section h2 {
+    font-size: 1.3rem;
+    line-height: 1.15;
+    margin-bottom: var(--space-2);
+  }
+  .section {
+    padding-top: var(--space-4);
+    padding-bottom: var(--space-4);
+  }
+  .section-heading {
+    margin-bottom: var(--space-3);
+    gap: var(--space-2);
+  }
+  .section-heading-aside p {
+    font-size: 0.84rem;
+    margin-bottom: var(--space-1);
+  }
+  .work-research {
+    padding-top: var(--space-3);
+  }
+  .work-list {
+    padding-bottom: var(--space-6);
+  }
+  .journey-section {
+    padding-top: var(--space-3);
+    padding-bottom: var(--space-6);
+  }
+
+  /* Single-row horizontally scrollable filter/category pills */
+  .filter-bar {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: var(--space-2);
+    padding-bottom: var(--space-1);
+    margin-bottom: var(--space-3);
+  }
+  .filter-bar::-webkit-scrollbar {
+    display: none;
+  }
+  .filter-button {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    min-height: 44px;
+    padding: 0.35rem 0.75rem;
+    font-size: 0.82rem;
+  }
+  .results-label {
+    font-size: 0.78rem;
+    margin-bottom: var(--space-2);
+  }
+
+  /* Ultra-compact project cards */
+  .project-grid {
+    gap: var(--space-4);
+  }
+  .project-art {
+    height: 118px;
+    padding: var(--space-2) var(--space-3);
+  }
+  .art-topline,
+  .art-bottomline {
+    font-size: 0.65rem;
+  }
+  .art-bottomline {
+    bottom: var(--space-2);
+    left: var(--space-3);
+    right: var(--space-3);
+  }
+  .cricket-orbit {
+    width: 140px;
+    height: 96px;
+  }
+  .pitch {
+    height: 62px;
+    width: 28px;
+  }
+  .art-chip {
+    display: none;
+  }
+  .kothaops-graphic {
+    inset: 22px var(--space-2) 22px;
+  }
+  .kothaops-workflow {
+    max-width: 250px;
+  }
+  .project-meta {
+    font-size: 0.68rem;
+    margin: var(--space-2) 0 2px;
+  }
+  .project-card h3 {
+    font-size: 1.05rem;
+    margin-bottom: 4px;
+  }
+  .project-card > p {
+    font-size: 0.84rem;
+    line-height: 1.4;
+    margin-bottom: var(--space-2);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .project-tags {
+    margin-bottom: var(--space-2);
+  }
+  .project-tags > span {
+    font-size: 0.72rem;
+    padding: 2px 6px;
+  }
+  .project-tags > span:nth-child(n + 4) {
+    display: none;
+  }
+  .project-card-actions {
+    gap: var(--space-2) var(--space-4);
+  }
+  .project-card-actions .text-link {
+    font-size: 0.84rem;
+  }
+
+  /* Compact left-gutter timeline (/journey) */
+  .timeline-list {
+    margin-top: var(--space-2);
+  }
+  .timeline-item {
+    grid-template-columns: 3.5rem minmax(0, 1fr);
+    gap: var(--space-2);
+    padding: var(--space-3) 0;
+    padding-left: 0;
+  }
+  .timeline-item::before,
+  .timeline-item::after {
+    display: none;
+  }
+  .timeline-date {
+    text-align: left;
+    font-size: 0.78rem;
+    padding-top: 2px;
+    font-variant-numeric: tabular-nums;
+  }
+  .timeline-date span {
+    display: block;
+    margin-left: 0;
+    font-size: 0.78rem;
+  }
+  .timeline-item .eyebrow {
+    font-size: 0.68rem;
+    margin-bottom: 2px;
+  }
+  .timeline-item h3 {
+    font-size: 0.98rem;
+    margin-bottom: 2px;
+  }
+  .timeline-item p {
+    font-size: 0.84rem;
+    line-height: 1.4;
+    margin: 0;
+  }
+
+  /* Compact research / certifications rows & disclosures */
+  .certification {
+    padding: var(--space-4) 0;
+    gap: var(--space-1);
+  }
+  .certification h3 {
+    font-size: 0.98rem;
+    line-height: 1.28;
+    margin-bottom: 4px;
+  }
+  .research-status,
+  .research-summary {
+    font-size: 0.82rem;
+    line-height: 1.4;
+  }
+  .disclosure summary {
+    padding: var(--space-2) 0;
+    font-size: 0.86rem;
+    min-height: 36px;
+  }
+
+  /* Compact contact & footer */
+  body:has(.home-page) .contact-section,
+  .contact-section {
+    padding-block: var(--space-6);
+  }
+  body:has(.home-page) .contact-section h2,
+  .contact-section h2 {
+    font-size: 1.35rem;
+  }
+  body:has(.home-page) .contact-grid,
+  .contact-grid {
+    gap: var(--space-4);
+  }
+  .email-link {
+    font-size: 0.96rem;
+  }
+  .footer {
+    padding-top: var(--space-3);
+    padding-bottom: var(--space-3);
+    font-size: 0.78rem;
+  }
+  .filter-button,
+  .text-link,
+  .disclosure summary {
+    transition:
+      background-color 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+      color 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  details[open] > :not(summary) {
+    animation: mobile-drawer-reveal 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+@keyframes mobile-drawer-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-chapter[data-expanded="true"] .home-chapter-content,
+  details[open] > :not(summary) {
+    animation: none;
+  }
+  .home-chapter-indicator {
+    transition: none;
+  }
+}
+
 @media print {
   .site-header,
   .contact-section,
