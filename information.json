@@ -15,7 +15,7 @@
         "github_profile": "https://github.com/rifatahsanpul0k",
         "github_email": "pulok.github@gmail.com",
         "professional_email": "rifatahsan39@gmail.com",
-        "linkedin": "https://www.linkedin.com/in/rifatahsanpulock",
+        "linkedin": "https://www.linkedin.com/in/rifatahasanpulock",
         "location": "Dhaka, Bangladesh",
         "phone": "+880 1568-544903",
         "profile_photo": null,
@@ -77,25 +77,22 @@
             "name": "Neural Networks and Deep Learning",
             "issuer": "DeepLearning.AI",
             "issued": "2026-05",
-            "credential_id": "JDSMSGZE6050"
+            "credential_id": "JDSMSGZE6050",
+            "verification_url": "https://www.coursera.org/account/accomplishments/verify/JDSMSGZE6050"
         },
         {
             "name": "Supervised Machine Learning: Regression and Classification",
             "issuer": "DeepLearning.AI",
             "issued": "2026-03",
-            "credential_id": "HYA64D9EOONE"
+            "credential_id": "HYA64D9EOONE",
+            "verification_url": "https://www.coursera.org/account/accomplishments/verify/HYA64D9EOONE"
         },
         {
             "name": "NodeJS Masterclass (Express, MongoDB, OpenAI)",
             "issuer": "Udemy",
             "issued": "2024-11",
-            "credential_id": "UC-7354ce18-fec3-4eee-9184-fd8ada16e570"
-        },
-        {
-            "name": "Master Git and Github - Beginner to Expert",
-            "issuer": "Udemy",
-            "issued": "2024-07",
-            "credential_id": "UC-16db975c-e53a-49bf-b954-f8755bd5a3a6"
+            "credential_id": "UC-7354ce18-fec3-4eee-9184-fd8ada16e570",
+            "verification_url": "https://www.udemy.com/certificate/UC-7354ce18-fec3-4eee-9184-fd8ada16e570/"
         }
     ],
     "skills": {
@@ -253,11 +250,10 @@
                 "card": "Real-time cricket tournament software built with Spring Boot, PostgreSQL, JWT, WebSocket/STOMP, Flyway, Testcontainers, Docker, and Next.js.",
                 "case_study_intro": "Eid Cricket Fest is my strongest backend systems project. It combines persistent tournament data with real-time scoring, authenticated APIs, database migrations, integration testing, health checks, and CI-oriented development."
             },
-            "live_url": null,
+            "live_url": "https://eid-cricket-fest.vercel.app/",
             "screenshots": [],
             "measurable_results": [],
             "needs_user_input": [
-                "Production/live URL if deployed",
                 "Best screenshots",
                 "Your exact individual responsibilities if this was a team project",
                 "Any real user/team/tournament usage numbers"
@@ -297,7 +293,7 @@
                 "database": "PostgreSQL through node-postgres",
                 "authentication": "bcrypt + JWT + HTTPOnly token cookie; client also uses token for Axios interceptor flow",
                 "payments": "Stripe PaymentIntents + Stripe Elements",
-                "ai": "Google Gemini 2.0 Flash generateContent API",
+                "ai": "Google Gemini API (generateContent)",
                 "media": "Cloudinary",
                 "analytics": "Recharts"
             },
@@ -355,54 +351,6 @@
                 "Best product/admin/payment screenshots",
                 "Whether the project was individual or collaborative",
                 "Any dataset/catalog size or user testing numbers"
-            ]
-        },
-        {
-            "id": "heart-disease-ml",
-            "priority": 4,
-            "name": "Heart Disease Prediction & Analysis",
-            "category": [
-                "Machine Learning",
-                "Data Application"
-            ],
-            "portfolio_label": "Interactive ML Prediction App",
-            "github": "https://github.com/rifatahsanpul0k/heart_desease_data_analysis",
-            "visibility": "public",
-            "summary": "A Streamlit-based machine-learning application that loads a trained heart-disease model, accepts patient features, predicts class and probability, and presents risk information through an interactive interface.",
-            "stack": [
-                "Python",
-                "Streamlit",
-                "pandas",
-                "NumPy",
-                "scikit-learn",
-                "Matplotlib",
-                "Plotly",
-                "joblib"
-            ],
-            "technical_highlights": [
-                "Repository includes a serialized optimized model, feature metadata, and the interactive Streamlit application.",
-                "Application uses model.predict and model.predict_proba to generate both a class prediction and percentage risk probability.",
-                "UI exposes model metadata including model type, accuracy, and feature count when loaded."
-            ],
-            "measurable_results": [
-                {
-                    "metric": "accuracy",
-                    "value": null,
-                    "reason": "The value is stored in binary model metadata and was not established from readable GitHub source during this pass."
-                }
-            ],
-            "suggested_portfolio_copy": {
-                "card": "Interactive Streamlit ML application for heart-disease risk prediction using a trained scikit-learn model and probability-based output.",
-                "case_study_intro": "This project demonstrates the full path from a trained machine-learning artifact to an interactive user-facing prediction application."
-            },
-            "live_url": null,
-            "screenshots": [],
-            "needs_user_input": [
-                "Actual model type",
-                "Verified accuracy/precision/recall/F1",
-                "Dataset source",
-                "Live Streamlit URL if deployed",
-                "Screenshots"
             ]
         }
     ],
@@ -483,13 +431,6 @@
                 "Health/readiness/liveness endpoints",
                 "Frontend lint/typecheck/build checks"
             ]
-        },
-        {
-            "strength": "Machine-learning research",
-            "evidence": [
-                "Multiple clustering evaluation metrics",
-                "Heart-disease prediction app"
-            ]
         }
     ],
     "recommended_portfolio_information_architecture": {
@@ -512,8 +453,7 @@
         ],
         "featured_project_order": [
             "Eid Cricket Fest",
-            "ShopyOnline",
-            "Heart Disease Prediction & Analysis"
+            "ShopyOnline"
         ],
         "optional_project": null,
         "design_priority": "Make project case studies and engineering decisions more prominent than decorative skill badges."
@@ -561,11 +501,6 @@
     },
     "repository_hygiene_before_portfolio_launch": [
         {
-            "repository": "rifatahsanpul0k/heart_desease_data_analysis",
-            "issue": "No README was found during inspection.",
-            "action": "Add a README with dataset, model, metrics, screenshots, run instructions, and limitations."
-        },
-        {
             "repository": "rifatahsanpul0k/rifatahsanpul0k",
             "issue": "GitHub profile README is still the default template.",
             "action": "Replace it with a concise professional GitHub profile README."
@@ -579,7 +514,6 @@
     "source_repositories_inspected": [
         "rifatahsanpul0k/eid-cricket-fest",
         "rifatahsanpul0k/ShopyOnline",
-        "rifatahsanpul0k/heart_desease_data_analysis",
         "rifatahsanpul0k/machine-learning",
         "rifatahsanpul0k/backend-learn",
         "rifatahsanpul0k/rifatahsanpul0k",

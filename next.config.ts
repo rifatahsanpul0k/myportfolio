@@ -7,6 +7,16 @@ const config: NextConfig = {
       { protocol: "https", hostname: "res.cloudinary.com", pathname: "/**" },
     ],
   },
+  async redirects() {
+    return [
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "www.pulok.me" }],
+        destination: "https://pulok.me/:path*",
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [
       {

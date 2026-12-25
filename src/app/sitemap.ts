@@ -7,7 +7,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/work",
     "/journey",
     "/about",
-    "/photography",
     "/resume",
     ...projects.map((p) => `/work/${p.id}`),
   ].map((path) => ({

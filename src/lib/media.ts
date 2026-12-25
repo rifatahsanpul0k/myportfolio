@@ -16,9 +16,10 @@ export function cloudinaryUrl(
   return `https://res.cloudinary.com/${cloudName}/image/upload/f_auto,q_auto,w_${Math.max(64, Math.min(2560, Math.round(width)))},c_limit/${encoded}`;
 }
 export function photoUrl(photo: Photograph, width = 1200) {
-  if (photo.cloudinaryPublicId) {
+  const publicId = photo.publicId || photo.cloudinaryPublicId;
+  if (publicId) {
     return cloudinaryUrl(
-      photo.cloudinaryPublicId,
+      publicId,
       width,
       photo.cloudName || process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME || "",
     );
@@ -59,11 +60,17 @@ export function parsePhotographs(input: unknown): Photograph[] {
       throw new Error(
         `Photograph ${p.id} requires positive integer dimensions.`,
       );
+    const publicId = p.publicId || p.cloudinaryPublicId;
+    if (typeof publicId !== "string" && typeof p.imageUrl !== "string")
+      throw new Error(
+        `Photograph ${p.id} needs a Cloudinary public ID or local image URL.`,
+      );
     if (!photoCategories.includes(p.category as Photograph["category"]))
       throw new Error(`Photograph ${p.id} has an unknown category.`);
     if (!Array.isArray(p.tags) || p.tags.some((tag) => typeof tag !== "string"))
       throw new Error(`Photograph ${p.id} requires a tags array.`);
     for (const field of [
+      "publicId",
       "cloudinaryPublicId",
       "cloudName",
       "imageUrl",
@@ -71,6 +78,7 @@ export function parsePhotographs(input: unknown): Photograph[] {
       "location",
       "description",
       "camera",
+      "lens",
       "story",
       "blurDataURL",
     ]) {

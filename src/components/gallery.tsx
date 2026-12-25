@@ -1,6 +1,6 @@
 "use client";
+
 import Image from "next/image";
-import { CldImage } from "next-cloudinary";
 import { useEffect, useRef, useState } from "react";
 import type { Photograph } from "@/data/models";
 import { photoCategories } from "@/data/models";
@@ -10,82 +10,95 @@ import { Icon } from "./icon";
 function GalleryImage({
   photo,
   full = false,
+  eager = false,
 }: {
   photo: Photograph;
   full?: boolean;
+  eager?: boolean;
 }) {
   const [failed, setFailed] = useState(false);
+
   if (failed)
     return (
       <span className="image-unavailable" role="img" aria-label={photo.alt}>
         This photograph is temporarily unavailable.
       </span>
     );
-  if (photo.cloudinaryPublicId) {
-    return (
-      <CldImage
-        src={photo.cloudinaryPublicId}
-        alt={photo.alt}
-        fill
-        sizes={full ? "90vw" : "(max-width: 760px) 45vw, 33vw"}
-        width={photo.width}
-        height={photo.height}
-        config={
-          photo.cloudName
-            ? { cloud: { cloudName: photo.cloudName } }
-            : undefined
-        }
-        placeholder={photo.blurDataURL ? "blur" : "empty"}
-        blurDataURL={photo.blurDataURL}
-        onError={() => setFailed(true)}
-      />
-    );
-  }
+
   return (
     <Image
-      src={photoUrl(photo)}
+      src={photoUrl(photo, full ? 2400 : 1400)}
       alt={photo.alt}
       fill
-      sizes={full ? "90vw" : "(max-width: 760px) 45vw, 33vw"}
+      sizes={
+        full
+          ? "min(90vw, 1200px)"
+          : "(max-width: 30rem) 100vw, (max-width: 47.5rem) 50vw, (max-width: 65.625rem) 33vw, 25vw"
+      }
+      style={{ objectFit: full ? "contain" : "cover" }}
+      loading={eager ? "eager" : "lazy"}
       placeholder={photo.blurDataURL ? "blur" : "empty"}
       blurDataURL={photo.blurDataURL}
       onError={() => setFailed(true)}
     />
   );
 }
+
+function focusableControls(dialog: HTMLDialogElement) {
+  return Array.from(
+    dialog.querySelectorAll<HTMLElement>(
+      'button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex="0"]',
+    ),
+  );
+}
+
 export function Gallery({ photos }: { photos: Photograph[] }) {
   const [filter, setFilter] = useState("All frames");
   const [selected, setSelected] = useState<string | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
+  const previousFocus = useRef<HTMLElement | null>(null);
+  const touchStartX = useRef<number | null>(null);
+
   const visible = photos.filter(
-    (p) => filter === "All frames" || p.category === filter,
+    (photo) => filter === "All frames" || photo.category === filter,
   );
-  const photo = visible.find((p) => p.id === selected);
-  const index = visible.findIndex((p) => p.id === selected);
-  const isOpen = !!photo;
+  const photo = visible.find((item) => item.id === selected);
+  const index = visible.findIndex((item) => item.id === selected);
+  const isOpen = Boolean(photo);
+
   useEffect(() => {
     if (!isOpen) return;
+
     const element = dialog.current;
-    const previous = document.activeElement as HTMLElement | null;
-    element?.showModal();
+    previousFocus.current =
+      document.activeElement instanceof HTMLElement
+        ? document.activeElement
+        : null;
+    if (element && !element.open) element.showModal();
     const oldOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+
     return () => {
-      element?.close();
+      if (element?.open) element.close();
       document.body.style.overflow = oldOverflow;
-      previous?.focus();
+      previousFocus.current?.focus();
+      previousFocus.current = null;
     };
   }, [isOpen]);
+
   function step(direction: number) {
+    if (visible.length < 2 || index < 0) return;
     setSelected(
       visible[(index + direction + visible.length) % visible.length].id,
     );
   }
+
   return (
     <>
       <div className="filter-bar" role="group" aria-label="Filter photographs">
         {["All frames", ...photoCategories].map((category) => (
           <button
+            type="button"
             className="filter-button"
             key={category}
             aria-pressed={filter === category}
@@ -98,21 +111,27 @@ export function Gallery({ photos }: { photos: Photograph[] }) {
           </button>
         ))}
       </div>
+
       <p className="results-label" role="status">
         {visible.length} {visible.length === 1 ? "photograph" : "photographs"}
         {filter !== "All frames" ? ` · ${filter}` : ""}
       </p>
+
       {visible.length ? (
         <div className="gallery-grid">
-          {visible.map((item) => (
+          {visible.map((item, itemIndex) => (
             <button
+              type="button"
               className="gallery-photo"
               key={item.id}
               onClick={() => setSelected(item.id)}
               aria-label={`Open photograph: ${item.title}`}
             >
-              <span className="gallery-photo-image">
-                <GalleryImage photo={item} />
+              <span
+                className="gallery-photo-image"
+                style={{ aspectRatio: `${item.width} / ${item.height}` }}
+              >
+                <GalleryImage photo={item} eager={itemIndex === 0} />
               </span>
               <span className="gallery-photo-title">
                 {item.title}
@@ -143,6 +162,7 @@ export function Gallery({ photos }: { photos: Photograph[] }) {
           </p>
           {filter !== "All frames" && (
             <button
+              type="button"
               className="text-button"
               onClick={() => setFilter("All frames")}
             >
@@ -151,31 +171,39 @@ export function Gallery({ photos }: { photos: Photograph[] }) {
           )}
         </div>
       )}
+
       {photo && (
         <dialog
           ref={dialog}
           className="lightbox"
           aria-labelledby="photo-title"
           onClose={() => setSelected(null)}
-          onCancel={() => setSelected(null)}
+          onCancel={(event) => {
+            event.preventDefault();
+            setSelected(null);
+          }}
+          onTouchStart={(event) => {
+            touchStartX.current = event.touches[0]?.clientX ?? null;
+          }}
+          onTouchEnd={(event) => {
+            const start = touchStartX.current;
+            const end = event.changedTouches[0]?.clientX;
+            touchStartX.current = null;
+            if (
+              start === null ||
+              end === undefined ||
+              Math.abs(end - start) < 48
+            )
+              return;
+            step(end < start ? 1 : -1);
+          }}
           onClick={(event) => {
-            if (event.target === dialog.current) {
-              const rect = dialog.current.getBoundingClientRect();
-              if (
-                event.clientX < rect.left ||
-                event.clientX > rect.right ||
-                event.clientY < rect.top ||
-                event.clientY > rect.bottom
-              )
-                setSelected(null);
-            }
+            if (event.target === event.currentTarget) setSelected(null);
           }}
           onKeyDown={(event) => {
-            if (event.key === "Tab") {
-              const controls = dialog.current?.querySelectorAll<HTMLElement>(
-                'button:not([disabled]), a[href], [tabindex="0"]',
-              );
-              if (controls?.length) {
+            if (event.key === "Tab" && dialog.current) {
+              const controls = focusableControls(dialog.current);
+              if (controls.length) {
                 const first = controls[0];
                 const last = controls[controls.length - 1];
                 if (event.shiftKey && document.activeElement === first) {
@@ -202,6 +230,7 @@ export function Gallery({ photos }: { photos: Photograph[] }) {
               FRAME {index + 1} / {visible.length}
             </span>
             <button
+              type="button"
               className="icon-button"
               onClick={() => setSelected(null)}
               aria-label="Close photograph"
@@ -211,7 +240,7 @@ export function Gallery({ photos }: { photos: Photograph[] }) {
             </button>
           </div>
           <div className="lightbox-image">
-            <GalleryImage key={photo.id} photo={photo} full />
+            <GalleryImage key={photo.id} photo={photo} full eager />
           </div>
           <div className="lightbox-caption">
             <div>
@@ -221,6 +250,7 @@ export function Gallery({ photos }: { photos: Photograph[] }) {
                 {photo.location && <span>{photo.location}</span>}
                 {photo.date && <time dateTime={photo.date}>{photo.date}</time>}
                 {photo.camera && <span>{photo.camera}</span>}
+                {photo.lens && <span>{photo.lens}</span>}
                 <span>{photo.category}</span>
               </div>
               {photo.story && <p>{photo.story}</p>}
@@ -239,6 +269,7 @@ export function Gallery({ photos }: { photos: Photograph[] }) {
             </div>
             <div className="lightbox-controls">
               <button
+                type="button"
                 className="icon-button"
                 aria-label="Previous photograph"
                 onClick={() => step(-1)}
@@ -247,6 +278,7 @@ export function Gallery({ photos }: { photos: Photograph[] }) {
                 <Icon name="arrow" />
               </button>
               <button
+                type="button"
                 className="icon-button"
                 aria-label="Next photograph"
                 onClick={() => step(1)}

@@ -3,7 +3,7 @@ import { useState } from "react";
 import type { Project } from "@/data/portfolio";
 import { ProjectCard } from "./project-card";
 
-const filters = [
+const allFilters = [
   { label: "All work", match: "" },
   { label: "Backend & real-time", match: "Backend Engineering" },
   { label: "Full stack", match: "Full Stack" },
@@ -11,6 +11,10 @@ const filters = [
 ];
 export function WorkExplorer({ projects }: { projects: Project[] }) {
   const [filter, setFilter] = useState("");
+  const filters = allFilters.filter(
+    (item) =>
+      !item.match || projects.some((p) => p.category.includes(item.match)),
+  );
   const visible = projects.filter(
     (project) => !filter || project.category.includes(filter),
   );

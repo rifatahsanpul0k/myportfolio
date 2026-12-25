@@ -40,28 +40,30 @@ test("project filters and case studies preserve verified engineering content", a
   page,
 }) => {
   await page.goto("/work");
+  await expect(
+    page.getByRole("button", { name: "Machine learning", exact: true }),
+  ).toHaveCount(0);
   await page
-    .getByRole("button", { name: "Machine learning", exact: true })
+    .getByRole("button", { name: "Backend & real-time", exact: true })
     .click();
   await expect(page.getByRole("main").getByRole("status")).toHaveText(
     "1 project",
   );
   await expect(
-    page.getByRole("heading", { name: "Eid Cricket Fest", exact: true }),
+    page.getByRole("heading", { name: "ShopyOnline", exact: true }),
   ).toHaveCount(0);
-  await page.getByRole("link", { name: "Inside the project" }).click();
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
-    "Heart Disease Prediction & Analysis",
-  );
   await expect(
-    page.getByText("No clinical claims or unverified accuracy figures", {
-      exact: false,
-    }),
-  ).toBeVisible();
-  await page.goto("/work/eid-cricket-fest");
+    page.getByRole("link", { name: /Live demo/ }),
+  ).toHaveAttribute("href", "https://eid-cricket-fest.vercel.app/");
+  await page.getByRole("link", { name: "Inside the project" }).click();
   await expect(
     page.getByText("Revision ordering resets", { exact: false }),
   ).toBeVisible();
+  await expect(
+    page.getByRole("link", { name: "Live demo" }),
+  ).toHaveAttribute("href", "https://eid-cricket-fest.vercel.app/");
+  const removed = await page.goto("/work/heart-disease-ml");
+  expect(removed?.status()).toBe(404);
 });
 test("journey filters separate unknown dates and place selection works", async ({
   page,
@@ -70,32 +72,21 @@ test("journey filters separate unknown dates and place selection works", async (
   await expect(
     page.getByRole("button", { name: "Mirinja Valley", exact: true }),
   ).toHaveAttribute("aria-pressed", "true");
-  await page.getByRole("button", { name: "Places & travel" }).click();
-  await expect(page.getByRole("main").getByRole("status")).toHaveText(
-    "4 chapters",
-  );
+  await expect(page.getByText("Undated", { exact: true })).toHaveCount(0);
   await expect(
-    page.getByText("Along the timeline", { exact: true }),
+    page.getByRole("button", { name: "Places & travel" }),
   ).toHaveCount(0);
-  await expect(page.getByText("Undated", { exact: true })).toHaveCount(4);
+  await expect(
+    page.getByRole("button", { name: "Projects", exact: true }),
+  ).toHaveCount(0);
   await page.getByRole("button", { name: "Education", exact: true }).click();
   await expect(page.getByText("Expected", { exact: true })).toBeVisible();
 });
-test("gallery has an honest filterable empty state and resume downloads", async ({
+test("empty photography page returns 404 and resume downloads", async ({
   page,
 }) => {
-  await page.goto("/photography");
-  await page.getByRole("button", { name: "Landscape", exact: true }).click();
-  await expect(page.getByRole("main").getByRole("status")).toHaveText(
-    "0 photographs · Landscape",
-  );
-  await expect(
-    page.getByText("This journal is waiting", { exact: false }),
-  ).toBeVisible();
-  await page.getByRole("button", { name: "View all frames" }).click();
-  await expect(
-    page.getByRole("button", { name: "All frames" }),
-  ).toHaveAttribute("aria-pressed", "true");
+  const response = await page.goto("/photography");
+  expect(response?.status()).toBe(404);
   await page.goto("/resume");
   const download = page.waitForEvent("download");
   await page.getByRole("link", { name: "Download PDF" }).click();
@@ -110,7 +101,6 @@ test("core routes have no horizontal overflow or serious accessibility violation
     "/work",
     "/work/shopyonline",
     "/journey",
-    "/photography",
     "/resume",
   ]) {
     await page.goto(route);

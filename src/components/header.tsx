@@ -9,8 +9,8 @@ const links = [
   { href: "/", name: "Home" },
   { href: "/work", name: "Work" },
   { href: "/journey", name: "Journey" },
-  { href: "/photography", name: "Photography" },
   { href: "/about", name: "About" },
+  { href: "/resume", name: "Résumé" },
 ];
 export function Header() {
   const path = usePathname();
@@ -109,11 +109,7 @@ export function Header() {
       {open && (
         <div className="mobile-menu" id="mobile-navigation" ref={panel}>
           <nav aria-label="Mobile navigation">
-            {[
-              ...links,
-              { href: "/resume", name: "Résumé" },
-              { href: "/#contact", name: "Contact" },
-            ].map((link) => (
+            {[...links, { href: "/#contact", name: "Contact" }].map((link) => (
               <Link
                 key={link.href}
                 href={link.href}

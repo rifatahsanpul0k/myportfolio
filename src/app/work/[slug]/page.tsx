@@ -69,7 +69,7 @@ export default async function CaseStudyPage({
               rel="noopener noreferrer"
               className="button secondary"
             >
-              Visit live project <Icon name="external" size={17} />
+              Live demo <Icon name="external" size={17} />
             </a>
           )}
         </div>
@@ -151,14 +151,6 @@ export default async function CaseStudyPage({
                 <li key={highlight}>{highlight}</li>
               ))}
             </ul>
-            {slug === "heart-disease-ml" && (
-              <p className="note">
-                This is a machine-learning demonstration. Dataset details, model
-                type, and verified evaluation metrics have not yet been
-                supplied. No clinical claims or unverified accuracy figures are
-                presented.
-              </p>
-            )}
           </section>
           {!!project.challenges?.length && (
             <section id="challenges">

@@ -25,8 +25,16 @@ test("unknown personal details and project dates remain absent", () => {
   assert.equal(chess.rating, undefined);
   for (const event of timeline.filter((e) => e.type === "project"))
     assert.equal(event.date, undefined);
-  assert.equal(projects.length, 3);
-  for (const project of projects) assert.equal(project.live, null);
+  assert.equal(projects.length, 2);
+  assert.equal(
+    projects.find((p) => p.id === "eid-cricket-fest")?.live,
+    "https://eid-cricket-fest.vercel.app/",
+  );
+  assert.equal(projects.find((p) => p.id === "shopyonline")?.live, null);
+  assert.equal(
+    profile.linkedin,
+    "https://www.linkedin.com/in/rifatahasanpulock",
+  );
 });
 test("timeline and gallery identifiers are unique", () => {
   assert.equal(new Set(timeline.map((e) => e.id)).size, timeline.length);

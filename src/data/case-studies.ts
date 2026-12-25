@@ -16,10 +16,4 @@ export const systemFlows: Record<string, { label: string; detail: string }[]> =
       { label: "PostgreSQL", detail: "Parameterized queries" },
       { label: "Stripe · Gemini", detail: "Payments & AI discovery" },
     ],
-    "heart-disease-ml": [
-      { label: "Streamlit", detail: "Patient feature inputs" },
-      { label: "pandas / NumPy", detail: "Feature data" },
-      { label: "scikit-learn", detail: "Trained model" },
-      { label: "Prediction", detail: "Class & probability" },
-    ],
   };

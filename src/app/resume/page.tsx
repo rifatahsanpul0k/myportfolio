@@ -35,11 +35,9 @@ export default function ResumePage() {
           </a>
           <PrintButton />
         </div>
-        <p className="resume-caption">
-          {profile.resume
-            ? "Résumé provided by Rifat Pulock."
-            : "This résumé is compiled from the portfolio’s supplied factual information."}
-        </p>
+        {profile.resume && (
+          <p className="resume-caption">Résumé provided by Rifat Pulock.</p>
+        )}
         <article className="resume-sheet">
           <header>
             <h2>{profile.name}</h2>
@@ -108,6 +106,19 @@ export default function ResumePage() {
                 {cert.issuer} · {dateLabel(cert.issued)}
                 <br />
                 Credential: {cert.credential_id}
+                {cert.verification_url && (
+                  <>
+                    {" · "}
+                    <a
+                      href={cert.verification_url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-link"
+                    >
+                      Verify credential <Icon name="external" size={13} />
+                    </a>
+                  </>
+                )}
               </p>
             ))}
           </section>

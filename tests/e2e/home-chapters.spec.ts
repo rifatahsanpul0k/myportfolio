@@ -23,11 +23,7 @@ test("phone homepage groups every chapter without changing desktop visibility", 
   await work.focus();
   await page.keyboard.press("Enter");
   await expect(work).toHaveAttribute("aria-expanded", "true");
-  for (const title of [
-    "Eid Cricket Fest",
-    "ShopyOnline",
-    "Heart Disease Prediction & Analysis",
-  ]) {
+  for (const title of ["Eid Cricket Fest", "ShopyOnline"]) {
     await expect(
       page.getByRole("heading", { name: title, exact: true }),
     ).toBeVisible();
@@ -51,13 +47,10 @@ test("phone homepage groups every chapter without changing desktop visibility", 
       page.getByRole("heading", { name: title, exact: true }),
     ).toBeVisible();
   }
-  await expect(page.getByText("3.06 / 4.00", { exact: true })).toBeVisible();
+  await expect(page.getByText("3.06 / 4.00", { exact: true })).toHaveCount(0);
   await page
     .getByRole("button", { name: "Life & interests", exact: true })
     .click();
-  await expect(
-    page.getByRole("heading", { name: "Through my lens" }),
-  ).toBeVisible();
   await expect(
     page.getByRole("heading", { name: "Kaavish. Atif Aslam." }),
   ).toBeVisible();

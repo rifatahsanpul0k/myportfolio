@@ -44,39 +44,5 @@ export function ProjectArt({ id }: { id: string }) {
         </div>
       </div>
     );
-  return (
-    <div className="project-art ml-art" aria-hidden="true">
-      <div className="art-topline">
-        <span>FROM DATA TO INTERFACE</span>
-        <span>03 / MACHINE LEARNING</span>
-      </div>
-      <svg className="pulse-art" viewBox="0 0 480 200">
-        <defs>
-          <pattern
-            id="plotgrid"
-            width="30"
-            height="30"
-            patternUnits="userSpaceOnUse"
-          >
-            <path
-              d="M30 0H0v30"
-              fill="none"
-              stroke="currentColor"
-              opacity=".13"
-            />
-          </pattern>
-        </defs>
-        <rect width="480" height="200" fill="url(#plotgrid)" />
-        <path
-          d="M0 109h80l18-20 22 40 28-70 31 116 35-154 38 99 25-23 22 12h181"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="3"
-        />
-      </svg>
-      <div className="art-bottomline">
-        HEART DISEASE ANALYSIS<span>ML ↗</span>
-      </div>
-    </div>
-  );
+  return null;
 }

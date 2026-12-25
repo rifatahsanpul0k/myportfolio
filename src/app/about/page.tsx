@@ -106,6 +106,16 @@ export default function AboutPage() {
                 </span>
                 <div>
                   <h3>{cert.name}</h3>
+                  {cert.verification_url && (
+                    <a
+                      className="text-link"
+                      href={cert.verification_url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Verify credential <Icon name="external" size={14} />
+                    </a>
+                  )}
                   <details className="disclosure">
                     <summary>Credential details</summary>
                     <p>Credential ID: {cert.credential_id}</p>

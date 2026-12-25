@@ -27,13 +27,26 @@ export function ProjectCard({
           <span key={tag}>{tag}</span>
         ))}
       </div>
-      <Link
-        className="text-link"
-        href={`/work/${project.id}`}
-        aria-describedby={`project-${project.id}`}
-      >
-        Inside the project <Icon name="arrow" size={17} />
-      </Link>
+      <div className="project-card-actions">
+        <Link
+          className="text-link"
+          href={`/work/${project.id}`}
+          aria-describedby={`project-${project.id}`}
+        >
+          Inside the project <Icon name="arrow" size={17} />
+        </Link>
+        {project.live && (
+          <a
+            className="text-link"
+            href={project.live}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`Live demo for ${project.name}`}
+          >
+            Live demo <Icon name="external" size={16} />
+          </a>
+        )}
+      </div>
     </article>
   );
 }

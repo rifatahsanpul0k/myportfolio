@@ -18,7 +18,7 @@ export default function Home() {
       <section className="hero wrap" aria-labelledby="hero-heading">
         <div className="hero-copy">
           <p className="eyebrow hero-intro">
-            <span className="status-dot" /> HELLO, I’M RIFAT PULOCK
+            <span className="status-dot" /> BACKEND DEVELOPER · DHAKA
           </p>
           <h1 id="hero-heading">
             An engineer.
@@ -28,9 +28,9 @@ export default function Home() {
             <em>Always curious.</em>
           </h1>
           <p className="hero-description">
-            I build reliable systems, study how things work,
-            <br className="desktop-break" /> and find a little wonder beyond the
-            screen.
+            I&apos;m Rifat Pulock, a backend developer and final-year CSE
+            student at UIU. I build real-time and full-stack applications with
+            Java, Spring Boot, PostgreSQL and React.
           </p>
           <div className="hero-actions">
             <Link href="/work" className="button primary">
@@ -99,7 +99,7 @@ export default function Home() {
         id="home-work"
         number="01"
         title="Work & projects"
-        description="Backend systems, full stack, and machine learning."
+        description="Backend systems and full-stack applications."
       >
         <section className="section wrap" aria-labelledby="work-heading">
           <div className="section-heading">
@@ -126,17 +126,6 @@ export default function Home() {
               <ProjectCard key={project.id} project={project} index={index} />
             ))}
           </div>
-          <Link href="/work/heart-disease-ml" className="project-inline">
-            <span className="inline-number">03</span>
-            <div>
-              <span className="eyebrow">MACHINE LEARNING</span>
-              <h3>Heart Disease Prediction & Analysis</h3>
-            </div>
-            <span className="inline-description">
-              From a trained model to an interactive application.
-            </span>
-            <Icon name="external" size={26} />
-          </Link>
         </section>
       </HomeChapter>
       <HomeChapter
@@ -218,8 +207,8 @@ export default function Home() {
             <p>{education.degree}</p>
             <div className="academic-bottom">
               <div>
-                <span className="eyebrow">CURRENT CGPA</span>
-                <strong>{education.cgpa}</strong>
+                <span className="eyebrow">ACTIVITIES</span>
+                <strong>{education.activities.join(" · ")}</strong>
               </div>
               <div>
                 <span className="eyebrow">EXPLORING</span>
@@ -249,22 +238,6 @@ export default function Home() {
               </Link>
             </div>
             <div className="life-grid">
-              <Link className="photo-teaser" href="/photography">
-                <div className="viewfinder">
-                  <i />
-                  <i />
-                  <i />
-                  <i />
-                  <Icon name="camera" size={43} />
-                  <span>A DIFFERENT WAY OF SEEING</span>
-                </div>
-                <div>
-                  <h3>
-                    Through my lens <Icon name="external" />
-                  </h3>
-                  <p>A photography journal, waiting for its first frame.</p>
-                </div>
-              </Link>
               <div className="music-teaser">
                 <p className="eyebrow">
                   <Icon name="music" size={16} /> IN GOOD COMPANY

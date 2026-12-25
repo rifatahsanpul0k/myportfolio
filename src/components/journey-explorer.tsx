@@ -112,27 +112,28 @@ function TimelineItems({ events }: { events: TimelineEvent[] }) {
   );
 }
 export function JourneyTimeline({ events }: { events: TimelineEvent[] }) {
+  const datedEvents = events.filter((e) => e.date || e.year);
   const [filter, setFilter] = useState("all");
-  const filters = [
+  const allFilters = [
     { id: "all", label: "All chapters" },
     { id: "education", label: "Education" },
     { id: "certification", label: "Learning & credentials" },
     { id: "places", label: "Places & travel" },
     { id: "project", label: "Projects" },
   ];
-  const visible = events.filter(
-    (event) =>
-      filter === "all" ||
-      (filter === "places"
-        ? ["location", "travel"].includes(event.type)
-        : event.type === filter),
+  const matchesFilter = (event: TimelineEvent, id: string) =>
+    id === "all" ||
+    (id === "places"
+      ? ["location", "travel"].includes(event.type)
+      : event.type === id);
+  const filters = allFilters.filter(
+    (f) => f.id === "all" || datedEvents.some((e) => matchesFilter(e, f.id)),
   );
-  const dated = visible
-    .filter((e) => e.date || e.year)
+  const dated = datedEvents
+    .filter((event) => matchesFilter(event, filter))
     .sort((a, b) =>
       (a.date || String(a.year)).localeCompare(b.date || String(b.year)),
     );
-  const undated = visible.filter((e) => !e.date && !e.year);
   return (
     <section className="journey-section" aria-labelledby="timeline-heading">
       <p className="eyebrow">THE THREAD SO FAR</p>
@@ -152,25 +153,11 @@ export function JourneyTimeline({ events }: { events: TimelineEvent[] }) {
         ))}
       </div>
       <p className="results-label" role="status">
-        {visible.length} chapters
+        {dated.length} {dated.length === 1 ? "chapter" : "chapters"}
       </p>
-      {dated.length > 0 && (
-        <>
-          <h3 className="timeline-group-label">Along the timeline</h3>
-          <TimelineItems events={dated} />
-        </>
-      )}
-      {undated.length > 0 && (
-        <>
-          <h3 className="timeline-group-label">Chapters beyond the calendar</h3>
-          <p className="journey-caveat">
-            These places and projects belong to my story. Their dates are not
-            recorded here, so they aren’t placed in a made-up chronology.
-          </p>
-          <TimelineItems events={undated} />
-        </>
-      )}
-      {visible.length === 0 && (
+      {dated.length > 0 ? (
+        <TimelineItems events={dated} />
+      ) : (
         <p className="note">No chapters in this category yet.</p>
       )}
     </section>

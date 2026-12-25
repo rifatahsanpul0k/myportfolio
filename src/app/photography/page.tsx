@@ -1,13 +1,16 @@
+import { notFound } from "next/navigation";
 import { Gallery } from "@/components/gallery";
 import { PageHeading } from "@/components/page-heading";
-import { photographs } from "@/data/portfolio";
 import { pageMetadata } from "@/lib/site";
+import { getPublicPhotographs } from "@/lib/photography";
 export const metadata = pageMetadata(
   "Photography journal",
   "A personal photography journal for travel, landscapes, nature, and everyday moments.",
   "/photography",
 );
-export default function PhotographyPage() {
+export default async function PhotographyPage() {
+  const photographs = await getPublicPhotographs();
+  if (photographs.length === 0) notFound();
   return (
     <>
       <PageHeading

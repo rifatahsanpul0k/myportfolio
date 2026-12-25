@@ -24,6 +24,7 @@ const { values } = parseArgs({
     camera: { type: "string" },
     description: { type: "string" },
     story: { type: "string" },
+    lens: { type: "string" },
     tags: { type: "string" },
     help: { type: "boolean" },
   },
@@ -71,7 +72,7 @@ try {
   const id = randomUUID();
   const params = {
     overwrite: "false",
-    public_id: `portfolio/${id}`,
+    public_id: `portfolio/photography/${values.category.toLowerCase().replaceAll(" ", "-")}/${id}`,
     timestamp: String(Math.floor(Date.now() / 1000)),
   };
   const signature = createHash("sha1")
@@ -118,7 +119,7 @@ try {
     category: values.category,
     width: result.width,
     height: result.height,
-    cloudinaryPublicId: result.public_id,
+    publicId: result.public_id,
     cloudName: cloud,
     tags:
       values.tags
@@ -126,7 +127,14 @@ try {
         .map((tag) => tag.trim())
         .filter(Boolean) || [],
   };
-  for (const field of ["location", "date", "camera", "description", "story"])
+  for (const field of [
+    "location",
+    "date",
+    "camera",
+    "lens",
+    "description",
+    "story",
+  ])
     if (values[field]) entry[field] = values[field];
   const temporary = new URL(
     `../src/data/.photography-${id}.tmp`,

@@ -37,7 +37,6 @@ export const hobbies: Hobby[] = [
     title: "Photography",
     description: "An interest in seeing, framing, and keeping a moment.",
     icon: "camera",
-    links: [{ label: "The photography journal", url: "/photography" }],
   },
   {
     id: "music",

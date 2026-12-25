@@ -7,7 +7,7 @@ const source = JSON.parse(
 const pdf = await PDFDocument.create();
 pdf.setTitle(`${source.identity.display_name} - Resume`);
 pdf.setAuthor(source.identity.full_name);
-pdf.setSubject("Compiled from supplied portfolio facts");
+pdf.setSubject("Resume for Md. Rifat Ahasan Pulock");
 const regular = await pdf.embedFont(StandardFonts.Helvetica);
 const bold = await pdf.embedFont(StandardFonts.HelveticaBold);
 const green = rgb(0.13, 0.29, 0.2);
@@ -105,13 +105,18 @@ for (const cert of source.certifications) {
   line(cert.name, { font: bold, size: 10 });
   line(`${cert.issuer} | ${cert.issued}`, { size: 9, color: muted });
   line(`Credential: ${cert.credential_id}`, { size: 8, color: muted });
+  if (cert.verification_url)
+    line(`Verify: ${cert.verification_url}`, { size: 8, color: muted });
   y -= 9;
 }
 pdf.getPages().forEach((p, index) => {
-  p.drawText(
-    `${source.identity.display_name} | Resume compiled from supplied portfolio information`,
-    { x: margin, y: 29, font: regular, size: 7, color: muted },
-  );
+  p.drawText(source.identity.display_name, {
+    x: margin,
+    y: 29,
+    font: regular,
+    size: 7,
+    color: muted,
+  });
   p.drawText(`${index + 1} / ${pdf.getPageCount()}`, {
     x: 520,
     y: 29,

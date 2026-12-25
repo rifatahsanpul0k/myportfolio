@@ -41,25 +41,46 @@ export const photoCategories = [
   "Architecture",
   "Personal moments",
 ] as const;
+export type PhotoCategory = (typeof photoCategories)[number];
+export type PhotographMetadata = {
+  title: string;
+  alt: string;
+  description?: string;
+  date?: string;
+  location?: string;
+  category: PhotoCategory;
+  tags: string[];
+  camera?: string;
+  lens?: string;
+  story?: string;
+  featured: boolean;
+};
 export type Photograph = {
   id: string;
   title: string;
   alt: string;
   width: number;
   height: number;
-  imageUrl?: string;
+  /** Preferred Cloudinary asset reference. */
+  publicId?: string;
+  /** Kept for compatibility with previously authored metadata entries. */
   cloudinaryPublicId?: string;
   cloudName?: string;
+  imageUrl?: string;
   description?: string;
   date?: string;
   location?: string;
-  category: (typeof photoCategories)[number];
+  category: PhotoCategory;
   tags: string[];
   camera?: string;
+  lens?: string;
   story?: string;
   featured?: boolean;
   exif?: Record<string, string>;
   blurDataURL?: string;
+  createdAt?: string;
+  bytes?: number;
+  assetFolder?: string;
 };
 export type ProjectCaseStudy = {
   contribution?: string;

@@ -9,7 +9,6 @@ const routes = [
   "/work/eid-cricket-fest",
   "/about",
   "/journey",
-  "/photography",
   "/resume",
 ];
 
@@ -73,13 +72,16 @@ test("text spacing and enlarged text reflow on every route in both themes", asyn
   }
 });
 
-test("disclosures and single-destination project cards work by keyboard", async ({
+test("disclosures and project card links work by keyboard", async ({
   page,
 }) => {
   await page.goto("/work");
   const card = page.locator(".project-card").first();
-  await expect(card.getByRole("link")).toHaveCount(1);
-  await card.getByRole("link").focus();
+  await expect(
+    card.getByRole("link", { name: /Live demo/ }),
+  ).toHaveAttribute("href", "https://eid-cricket-fest.vercel.app/");
+  const caseLink = card.getByRole("link", { name: "Inside the project" });
+  await caseLink.focus();
   await page.keyboard.press("Enter");
   await expect(page).toHaveURL(/\/work\/eid-cricket-fest$/);
   const features = page.locator("summary", { hasText: "Explore all" });
@@ -156,7 +158,7 @@ test("shared fields and button states retain semantics and block duplicate actio
 test("control targets and focus colors meet the design baseline on both themes", async ({
   page,
 }) => {
-  await page.goto("/photography");
+  await page.goto("/work");
   for (const theme of ["light", "dark"]) {
     await page.evaluate((value) => {
       document.documentElement.dataset.theme = value;
