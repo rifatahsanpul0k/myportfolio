@@ -3964,22 +3964,14 @@ button[aria-busy="true"] {
     padding-bottom: var(--space-6);
   }
 
-  /* Single-row horizontally scrollable filter/category pills */
+  /* Compact wrapping filter/category pills (reflow-safe at 200% zoom & 320px) */
   .filter-bar {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
+    flex-wrap: wrap;
     gap: var(--space-2);
-    padding-bottom: var(--space-1);
     margin-bottom: var(--space-3);
   }
-  .filter-bar::-webkit-scrollbar {
-    display: none;
-  }
   .filter-button {
-    flex: 0 0 auto;
-    white-space: nowrap;
+    max-width: 100%;
     min-height: 44px;
     padding: 0.35rem 0.75rem;
     font-size: 0.82rem;

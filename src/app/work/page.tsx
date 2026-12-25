@@ -34,10 +34,7 @@ export default function WorkPage() {
                 <div>
                   <h3>{paper.title}</h3>
                   <p className="research-status">{paper.status}</p>
-                  <details className="disclosure">
-                    <summary>Read summary</summary>
-                    <p className="research-summary">{paper.summary}</p>
-                  </details>
+                  <p className="research-summary">{paper.summary}</p>
                 </div>
                 <span className="cert-issuer">Submitted</span>
               </article>

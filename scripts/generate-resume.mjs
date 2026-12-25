@@ -94,7 +94,7 @@ for (const project of source.featured_projects) {
   if (y < 145) newPage();
   line(project.name, { font: bold, size: 11, color: green });
   line(project.summary, { size: 9 });
-  for (const item of project.technical_highlights.slice(0, 2))
+  for (const item of project.technical_highlights.slice(0, 3))
     line(`- ${item}`, { size: 9 });
   line(project.github, { size: 8, color: muted });
   y -= 13;

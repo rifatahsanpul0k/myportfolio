@@ -327,6 +327,9 @@
                 "Dependabot"
             ],
             "technical_highlights": [
+                "Built a DNS-pinned SSRF guard with IPv6 normalization and non-GET redirect blocking.",
+                "Cached Hybrid RAG (BM25 + trigram RRF) delivers 3x-7x faster tool retrieval (0.44 ms p50).",
+                "Enforced atomic approval gates and user-scoped caching for safe multi-tenant writes.",
                 "Extracted SSRF protection into a dedicated ssrfGuard module with DNS pinning (all: true lookup), exact-origin matching, manual redirect rejection for non-GET calls, expanded/hex IPv4-mapped IPv6 normalization, and per-caller response byte caps (64 KB default, 1 MB entity sync, 2 MB OpenAPI fetch).",
                 "Added a bounded PreparedText cache (WeakMap per vocabulary object, Float64Array RRF accumulator) delivering 3x-7x faster retrieval (Eid Cricket Fest 93-tool p50: 3.17 ms -> 0.44 ms; 5-domain warm p50: 0.073 ms).",
                 "Ran an unbiased 26-configuration ablation across 5 unseen industries (Clinic, Logistics, Banking, E-Commerce, HR), catching and fixing a STOP_WORDS collision that stripped 'dekhao' before synonym expansion (Banglish R@1: 73.3% -> 86.7%, overall R@1: 80.0% -> 82.7%).",
