@@ -6,6 +6,7 @@ import { ProjectCard } from "./project-card";
 const allFilters = [
   { label: "All work", match: "" },
   { label: "Backend & real-time", match: "Backend Engineering" },
+  { label: "AI systems", match: "AI Systems" },
   { label: "Full stack", match: "Full Stack" },
   { label: "Machine learning", match: "Machine Learning" },
 ];

@@ -30,7 +30,7 @@ test("unknown personal details and project dates remain absent", () => {
     projects.find((p) => p.id === "eid-cricket-fest")?.live,
     "https://eid-cricket-fest.vercel.app/",
   );
-  assert.equal(projects.find((p) => p.id === "shopyonline")?.live, null);
+  assert.equal(projects.find((p) => p.id === "kothaops")?.live, null);
   assert.equal(
     profile.linkedin,
     "https://www.linkedin.com/in/rifatahasanpulock",

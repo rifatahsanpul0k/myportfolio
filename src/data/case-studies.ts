@@ -10,10 +10,10 @@ export const systemFlows: Record<string, { label: string; detail: string }[]> =
       { label: "PostgreSQL", detail: "Tournament data" },
       { label: "WebSocket / STOMP", detail: "Revision-aware updates" },
     ],
-    shopyonline: [
-      { label: "React + Redux", detail: "Discovery & checkout" },
-      { label: "Express", detail: "Application API" },
-      { label: "PostgreSQL", detail: "Parameterized queries" },
-      { label: "Stripe · Gemini", detail: "Payments & AI discovery" },
+    kothaops: [
+      { label: "Adapter Pack", detail: "OpenAPI 3.x / MCP tools" },
+      { label: "Hybrid RAG", detail: "BM25 + trigram RRF" },
+      { label: "Approval Gate", detail: "RBAC + CAS state lock" },
+      { label: "SSRF Guard", detail: "DNS pinning + delimiters" },
     ],
   };

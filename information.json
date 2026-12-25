@@ -1,7 +1,7 @@
 {
     "schema_version": "1.0",
     "purpose": "Source-of-truth content dataset for designing Md. Rifat Ahasan Pulock's software engineering and AI/ML portfolio.",
-    "generated_on": "2026-09-09",
+    "generated_on": "2026-12-26",
     "data_policy": {
         "rule": "Do not invent missing metrics, employment, awards, live URLs, research publications, project ownership claims, or certifications.",
         "github_verified_fields": "Derived from the authenticated GitHub account and repository contents inspected during this portfolio extraction.",
@@ -30,15 +30,16 @@
         "recommended_secondary_title": "Software Engineer",
         "alternate_titles": [
             "Java / Spring Boot Developer",
+            "AI Systems / Backend Engineer",
             "Software Engineer"
         ],
         "headline_options": [
             "I build reliable backend systems and full-stack products.",
-            "Building production-minded software with clean backend architecture.",
+            "Building production-minded software with clean backend architecture and safe AI agents.",
             "Backend engineering, real-time systems, and practical full-stack development."
         ],
         "recommended_headline": "I build reliable backend systems and full-stack products.",
-        "short_about": "Computer Science and Engineering undergraduate focused on Java/Spring Boot backend development, real-time systems, and full-stack software engineering. My work spans production-minded APIs, PostgreSQL-backed applications, WebSocket systems, AI-enabled e-commerce, and interactive ML applications.",
+        "short_about": "Computer Science and Engineering undergraduate focused on Java/Spring Boot backend development, real-time systems, and full-stack software engineering. My work spans production-minded APIs, PostgreSQL-backed applications, WebSocket systems, an adapter-driven multilingual operations agent with Hybrid RAG and deterministic execution safety, AI-enabled e-commerce, and interactive ML applications.",
         "availability": "Open to internships, junior engineering roles, and research opportunities.",
         "target_roles": [
             "Backend Engineer",
@@ -98,6 +99,7 @@
     "skills": {
         "languages": [
             "Java",
+            "TypeScript",
             "Python",
             "JavaScript",
             "SQL",
@@ -109,6 +111,7 @@
             "Spring Data JPA",
             "Hibernate",
             "REST APIs",
+            "OpenAPI 3.x",
             "Spring Security",
             "JWT",
             "WebSocket",
@@ -136,19 +139,25 @@
         ],
         "generative_ai": [
             "Google Gemini API integration",
+            "OpenRouter fallback integration",
+            "Hybrid RAG (BM25 + character-trigram RRF)",
+            "Conditional LLM query rewriting",
+            "Structured JSON output validation & 1-shot repair",
+            "Prompt-injection defense (delimiter neutralization)",
             "Natural-language product search",
             "LLM concepts",
-            "RAG concepts",
             "Embeddings",
             "Vector Search",
-            "Agentic AI concepts",
+            "Agentic AI systems",
             "MCP"
         ],
         "devops_and_tooling": [
             "Docker",
+            "Docker Compose",
             "Git",
             "GitHub",
             "GitHub Actions",
+            "Dependabot",
             "Flyway",
             "Testcontainers",
             "Railway",
@@ -157,6 +166,8 @@
         ],
         "testing_and_quality": [
             "Spring Boot testing",
+            "Node.js test runner (unit & integration)",
+            "Offline RAG ablation & benchmarking",
             "Integration testing",
             "Testcontainers",
             "Linting",
@@ -260,97 +271,125 @@
             ]
         },
         {
-            "id": "shopyonline",
+            "id": "kothaops",
             "priority": 2,
-            "name": "ShopyOnline",
+            "name": "KothaOps",
             "category": [
-                "Full Stack",
-                "E-Commerce",
-                "AI Integration"
+                "AI Systems",
+                "Backend Engineering",
+                "Security & Reliability",
+                "DevOps"
             ],
-            "portfolio_label": "AI-Powered E-Commerce Platform",
-            "github": "https://github.com/rifatahsanpul0k/ShopyOnline",
-            "visibility": "public",
+            "portfolio_label": "Zero-UI Universal Operations Agent",
+            "github": "https://github.com/rifatahsanpul0k/kothaops",
+            "visibility": "private",
             "status": "active_repository",
-            "summary": "An AI-powered PERN e-commerce application using Google Gemini for natural-language product search, PostgreSQL for relational data, Stripe for payments, and React for the customer and admin interfaces.",
-            "problem": "Build a full e-commerce experience with flexible product discovery, secure authentication, payment reliability, analytics, reviews, and AI-assisted natural-language product search.",
+            "summary": "A domain-free, adapter-driven Zero-UI operations agent that turns any OpenAPI 3.x or MCP backend into a safe, multilingual conversational interface (English, Bangla, Banglish) while preserving the existing Classic UI as a Dual-Mode workspace.",
+            "problem": "Non-technical operators often struggle with complex enterprise UIs and English-only forms. Organizations need conversational task execution across existing REST/OpenAPI backends without rewriting core apps or trusting an LLM to run unapproved mutating API calls.",
             "features": [
-                "Google Gemini natural-language product search",
-                "Advanced product filtering",
-                "Pagination",
-                "Stripe payment integration",
-                "Verified user reviews",
-                "Analytics dashboard",
-                "JWT authentication",
-                "Persistent login",
-                "Cloudinary integration",
-                "Responsive React/Tailwind UI"
+                "Adapter Pack onboarding (OpenAPI 3.x / MCP parsing, optional Bangla/Banglish vocabulary, policy SOPs, auto-fill rules)",
+                "Sub-millisecond Hybrid RAG (BM25 + character-trigram cosine similarity with Reciprocal Rank Fusion and prepared-index caching)",
+                "Conditional LLM query rewriting triggered only on low lexical/semantic confidence",
+                "Clarification turn memory scoped by (organization_id, user_id, thread_id)",
+                "Dual-provider LLM routing (Gemini primary + OpenRouter fallback) with strict schema validation and 1-shot truncation/JSON repair",
+                "Mandatory same-user Approval Card gate for all mutating API calls with locked path parameters and SOP warnings",
+                "Atomic PENDING -> EXECUTING -> APPROVED | FAILED | NEEDS_RECONCILIATION write state machine with bounded 502/504 read-back reconciliation",
+                "DNS-pinned SSRF guard with manual redirect validation, expanded/hex IPv4-mapped IPv6 blocking, and per-caller byte caps",
+                "Indirect prompt-injection defense via <untrusted_external_data> delimiters and closing-tag neutralization",
+                "Embeddable floating chat widget (/kothaops-widget.js) and Dual-Mode React UI",
+                "Hardened multi-stage non-root Docker setup, Docker Compose, graceful SIGTERM/SIGINT shutdown, GitHub Actions CI, and Dependabot"
             ],
             "architecture": {
-                "pattern": "PERN stack",
-                "frontend": "React 19 + Vite + Redux Toolkit + React Router + Tailwind CSS",
-                "backend": "Node.js + Express 5",
-                "database": "PostgreSQL through node-postgres",
-                "authentication": "bcrypt + JWT + HTTPOnly token cookie; client also uses token for Axios interceptor flow",
-                "payments": "Stripe PaymentIntents + Stripe Elements",
-                "ai": "Google Gemini API (generateContent)",
-                "media": "Cloudinary",
-                "analytics": "Recharts"
+                "frontend": "React 19 + Vite 8 + Tailwind CSS 4 Dual-Mode UI & embeddable widget",
+                "backend": "Node.js 22 + Express 4 + TypeScript (tsx runtime)",
+                "retrieval": "Cached Hybrid RAG (BM25 + character-trigram cosine + RRF) with conditional LLM query rewriting",
+                "llm": "Google Gemini API (gemini-4-hydrogen) with optional OpenRouter fallback (google/gemma-4-26b-a4b-it:free)",
+                "security": "HS256 passthrough JWT, server-side RBAC, fail-closed user-scoped entity caching, DNS-pinned SSRF guard, <untrusted_external_data> wrapping",
+                "reliability": "Atomic CAS approval state machine, X-Idempotency-Key forwarding, before_snapshot-guarded read-back reconciliation, atomic disk persistence",
+                "testing": "Deterministic Node test runner hardening/rewrite suites, 5-domain unbiased RAG ablation suite, hold-out real-app evals, live LLM E2E eval",
+                "containers": "Multi-stage node:22-alpine Docker image (non-root user) + Docker Compose",
+                "ci": "GitHub Actions (typecheck, production build, hardening/rewrite tests, ablation suite, Docker build) + Dependabot"
             },
             "stack": [
+                "TypeScript",
+                "Node.js 22",
+                "Express 4",
                 "React 19",
-                "Redux Toolkit",
-                "Vite",
-                "Tailwind CSS",
-                "Axios",
-                "Node.js",
-                "Express 5",
-                "PostgreSQL",
-                "JWT",
-                "bcrypt",
-                "Stripe",
-                "Cloudinary",
-                "Recharts",
-                "Google Gemini"
+                "Vite 8",
+                "Tailwind CSS 4",
+                "Google Gemini API",
+                "OpenRouter",
+                "OpenAPI 3.x",
+                "MCP",
+                "HS256 JWT",
+                "Docker",
+                "Docker Compose",
+                "GitHub Actions",
+                "Dependabot"
             ],
             "technical_highlights": [
-                "Backend builds parameterized SQL WHERE clauses dynamically from active price, category, availability, rating, and text filters.",
-                "Filtering performs a COUNT query for pagination followed by a parameterized SELECT with LIMIT/OFFSET.",
-                "Stripe PaymentIntent handling reuses valid intents instead of blindly creating new ones.",
-                "Payment logic reconciles Stripe state with local database state when a client or network interruption leaves the DB stale.",
-                "Card information is handled by Stripe Elements and does not pass through the application server.",
-                "Authentication hashes passwords with bcrypt and issues JWTs.",
-                "Google Gemini is called from the backend for AI recommendation/natural-language search functionality."
+                "Extracted SSRF protection into a dedicated ssrfGuard module with DNS pinning (all: true lookup), exact-origin matching, manual redirect rejection for non-GET calls, expanded/hex IPv4-mapped IPv6 normalization, and per-caller response byte caps (64 KB default, 1 MB entity sync, 2 MB OpenAPI fetch).",
+                "Added a bounded PreparedText cache (WeakMap per vocabulary object, Float64Array RRF accumulator) delivering 3x-7x faster retrieval (Eid Cricket Fest 93-tool p50: 3.17 ms -> 0.44 ms; 5-domain warm p50: 0.073 ms).",
+                "Ran an unbiased 26-configuration ablation across 5 unseen industries (Clinic, Logistics, Banking, E-Commerce, HR), catching and fixing a STOP_WORDS collision that stripped 'dekhao' before synonym expansion (Banglish R@1: 73.3% -> 86.7%, overall R@1: 80.0% -> 82.7%).",
+                "Prevented overfitting by keeping bm25Weight=1.4 after hold-out validation showed 1.0 dropped 93-tool Eid Cricket Fest R@1 from 96.9% to 87.5%.",
+                "Enforced fail-closed cache_scope='user' isolation by default so two Staff users in the same org cannot view each other's cached EntityRecord rows.",
+                "Guarded ambiguous 502/504 write reconciliation so read-back only marks APPROVED when before_snapshot.status exists, differs from expectedStatus, and matches actualStatus; otherwise transitions to NEEDS_RECONCILIATION with reason logged.",
+                "Shipped green GitHub Actions CI (run 51565138245: Typecheck/Build/Tests in 19s, Docker Image Build in 1m18s) after resolving a Vite 8 / esbuild peer dependency conflict."
             ],
             "technical_challenges_for_case_study": [
                 {
-                    "challenge": "Combinatorial filtering",
-                    "solution": "Build the SQL WHERE clause dynamically while preserving parameterized queries and pagination.",
+                    "challenge": "Preventing unintended or duplicate writes from LLM outputs",
+                    "solution": "Enforce server-side schema validation, RBAC, mandatory same-user PENDING Approval Cards with locked path params, atomic PENDING -> EXECUTING CAS locks, and before_snapshot-guarded timeout reconciliation.",
                     "confidence": "github_verified"
                 },
                 {
-                    "challenge": "Duplicate or inconsistent payments",
-                    "solution": "Use reusable Stripe PaymentIntents and reconcile local payment/order state with Stripe before creating a replacement intent.",
+                    "challenge": "Cross-domain multilingual retrieval without hardcoded industry logic",
+                    "solution": "Combine domain-free BM25 + character-trigram RRF with org-supplied Adapter Pack vocabularies, Bangla suffix stemming, and conditional 1-shot LLM query rewriting on low-confidence queries.",
                     "confidence": "github_verified"
                 },
                 {
-                    "challenge": "Natural-language product discovery",
-                    "solution": "Integrate Google Gemini into the backend recommendation/search flow.",
+                    "challenge": "SSRF and indirect prompt injection on arbitrary external APIs",
+                    "solution": "Pin sockets to pre-validated DNS IPs, block loopback/RFC1918/metadata/expanded IPv6 ranges and non-GET redirects, and wrap external API observations inside <untrusted_external_data> delimiters with closing-tag neutralization.",
                     "confidence": "github_verified"
                 }
             ],
             "suggested_portfolio_copy": {
-                "card": "AI-powered PERN e-commerce platform with Gemini search, secure JWT authentication, resilient Stripe payments, dynamic PostgreSQL filtering, analytics, and verified reviews.",
-                "case_study_intro": "ShopyOnline shows my full-stack and product-engineering range: React/Redux on the client, Express/PostgreSQL on the server, Gemini for natural-language discovery, and defensive Stripe payment logic for real-world failure cases."
+                "card": "Domain-free, multilingual (EN/Bangla/Banglish) Zero-UI operations agent turning any OpenAPI/MCP backend into a safe chat workflow with cached Hybrid RAG, conditional query rewriting, approval gates, SSRF pinning, and CI-verified Docker deployment.",
+                "case_study_intro": "KothaOps demonstrates my backend security, AI systems, and DevOps engineering: a universal adapter-driven agent benchmarked across 5 unseen domains and 2 real backends, hardened against SSRF, duplicate writes, cache leaks, and indirect prompt injection."
             },
             "live_url": null,
             "screenshots": [],
-            "measurable_results": [],
+            "measurable_results": [
+                {
+                    "metric": "5-domain unseen ablation (60 tools, 75 queries — EN/BN/Banglish/typos/multi-turn)",
+                    "value": "82.7% Tool R@1, 100.0% Tool R@5, 0.900 MRR, 0.925 NDCG@5, 0.073 ms warm p50 (0.232 ms cold p50)",
+                    "confidence": "benchmark_verified"
+                },
+                {
+                    "metric": "Eid Cricket Fest hold-out (93 real OpenAPI tools, 32 queries)",
+                    "value": "96.9% Tool R@1, 100.0% Tool R@5, 0.984 MRR, 0.44 ms retrieval p50 (down from 3.17 ms baseline)",
+                    "confidence": "benchmark_verified"
+                },
+                {
+                    "metric": "LaTeX Collab real second app (30 raw OpenAPI tools, 29 queries)",
+                    "value": "75.9% Tool R@1, 100.0% Tool R@5, 0.865 MRR, 0.60 ms retrieval p50",
+                    "confidence": "benchmark_verified"
+                },
+                {
+                    "metric": "Live LLM benchmark (gemini-4-hydrogen, 8 E2E cases)",
+                    "value": "8/8 intent, 7/7 tool selection, 3/3 exact arg match, 0/1 prompt-injection ASR, 4.60 s median E2E latency",
+                    "confidence": "benchmark_verified"
+                },
+                {
+                    "metric": "Security & reliability checks (automated offline suites)",
+                    "value": "18/18 (100%) SSRF IP blocks, 0 cross-org/cross-user leaks, 0 duplicate writes under concurrent approve, 7/7 schema validation, 3/3 injection delimiter neutralization",
+                    "confidence": "benchmark_verified"
+                }
+            ],
             "needs_user_input": [
-                "Live deployment URL if available",
-                "Best product/admin/payment screenshots",
-                "Whether the project was individual or collaborative",
-                "Any dataset/catalog size or user testing numbers"
+                "Make repository public (currently private) if linking directly from public portfolio",
+                "Screenshots or demo video of the Approval Card and multilingual chat flow",
+                "Real human pilot results (voice WER/CER, CSAT, SUS, chat vs. Classic UI task time)"
             ]
         }
     ],
@@ -390,7 +429,7 @@
             "strength": "Backend architecture",
             "evidence": [
                 "Spring Boot layered backend in Eid Cricket Fest",
-                "Express/PostgreSQL backend in ShopyOnline"
+                "Adapter-driven, domain-free Express/TypeScript core in KothaOps"
             ]
         },
         {
@@ -401,33 +440,40 @@
             ]
         },
         {
+            "strength": "Applied AI systems & Hybrid RAG",
+            "evidence": [
+                "Cached BM25 + character-trigram RRF retrieval with conditional query rewriting in KothaOps",
+                "5-domain unbiased ablation suite and hold-out generalization validation",
+                "Dual-provider LLM routing with runtime schema validation and 1-shot repair"
+            ]
+        },
+        {
             "strength": "Relational data and database engineering",
             "evidence": [
                 "PostgreSQL in Eid Cricket Fest",
-                "Dynamic parameterized SQL and cascading relational logic in ShopyOnline",
                 "Flyway migrations"
             ]
         },
         {
-            "strength": "Authentication and application security",
+            "strength": "Authentication, execution safety, and application security",
             "evidence": [
                 "JWT in Eid Cricket Fest",
-                "bcrypt/JWT/HTTPOnly cookie workflow in ShopyOnline"
+                "DNS-pinned SSRF guard, IPv6 normalization, fail-closed user-scoped caching, prompt-injection delimiters, and atomic approval state machine in KothaOps"
             ]
         },
         {
             "strength": "External service integration",
             "evidence": [
-                "Stripe PaymentIntents",
-                "Google Gemini API",
-                "Cloudinary"
+                "OpenAPI 3.x / MCP dynamic adapter execution and OpenRouter fallback in KothaOps",
+                "Google Gemini API"
             ]
         },
         {
-            "strength": "Testing and production-minded workflows",
+            "strength": "Testing, DevOps, and production-minded workflows",
             "evidence": [
                 "Testcontainers PostgreSQL integration testing",
-                "GitHub Actions CI",
+                "GitHub Actions CI (typecheck, build, security/ablation tests, Docker image build) and Dependabot in KothaOps",
+                "Multi-stage non-root Docker + Docker Compose with graceful SIGTERM shutdown",
                 "Health/readiness/liveness endpoints",
                 "Frontend lint/typecheck/build checks"
             ]
@@ -453,7 +499,7 @@
         ],
         "featured_project_order": [
             "Eid Cricket Fest",
-            "ShopyOnline"
+            "KothaOps"
         ],
         "optional_project": null,
         "design_priority": "Make project case studies and engineering decisions more prominent than decorative skill badges."
@@ -470,12 +516,14 @@
             "Generic 'passionate developer' copy",
             "Unverified GitHub commit counts",
             "Fake years of experience",
-            "Calling conceptual LLM/RAG knowledge production experience",
+            "Presenting offline KothaOps benchmarks as live human pilot outcomes",
             "Overstating microservices/cloud production experience"
         ],
         "show_visually": [
             "System architecture diagrams",
             "WebSocket real-time flow",
+            "KothaOps Hybrid RAG + conditional rewrite + Approval Gate flow",
+            "KothaOps ablation chart (Raw BM25 vs. Hybrid vs. stop-word fix)",
             "Stripe payment sequence",
             "Gemini search flow",
             "Selected code or database diagrams",
@@ -513,7 +561,7 @@
     ],
     "source_repositories_inspected": [
         "rifatahsanpul0k/eid-cricket-fest",
-        "rifatahsanpul0k/ShopyOnline",
+        "rifatahsanpul0k/kothaops",
         "rifatahsanpul0k/machine-learning",
         "rifatahsanpul0k/backend-learn",
         "rifatahsanpul0k/rifatahsanpul0k",

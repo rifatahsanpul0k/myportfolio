@@ -99,7 +99,7 @@ export default function Home() {
         id="home-work"
         number="01"
         title="Work & projects"
-        description="Backend systems and full-stack applications."
+        description="Backend systems and AI agents."
       >
         <section className="section wrap" aria-labelledby="work-heading">
           <div className="section-heading">
@@ -113,7 +113,7 @@ export default function Home() {
             </div>
             <div className="section-heading-aside">
               <p>
-                From live cricket scores to intelligent discovery.
+                From live cricket scores to multilingual AI operations.
                 <br />A few projects that show how I think.
               </p>
               <Link href="/work" className="text-link">
@@ -122,7 +122,7 @@ export default function Home() {
             </div>
           </div>
           <div className="project-grid">
-            {projects.slice(0, 2).map((project, index) => (
+            {projects.map((project, index) => (
               <ProjectCard key={project.id} project={project} index={index} />
             ))}
           </div>

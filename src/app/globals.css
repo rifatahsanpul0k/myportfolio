@@ -885,6 +885,28 @@ main:focus {
   background: #214c37;
   color: #d4e7c5;
 }
+.kothaops-art {
+  background: #1b2630;
+  color: #cfe3f5;
+}
+.kothaops-graphic {
+  position: absolute;
+  inset: 44px var(--space-4) 84px;
+  display: grid;
+  place-items: center;
+}
+.kothaops-workflow {
+  width: 100%;
+  max-width: 440px;
+  height: auto;
+  overflow: visible;
+}
+.kothaops-art .art-chip {
+  background: #1b2630;
+  border-color: rgba(207, 227, 245, 0.25);
+  color: #cfe3f5;
+  bottom: 62px;
+}
 .art-topline,
 .art-bottomline {
   font-size: var(--text-small);
@@ -1584,6 +1606,9 @@ main:focus {
 }
 .case-cover .shop-graphic {
   transform: scale(1.35);
+}
+.case-cover .kothaops-workflow {
+  max-width: 620px;
 }
 .case-cover .pulse-art {
   height: 280px;

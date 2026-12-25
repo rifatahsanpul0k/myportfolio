@@ -47,22 +47,22 @@ test("project filters and case studies preserve verified engineering content", a
     .getByRole("button", { name: "Backend & real-time", exact: true })
     .click();
   await expect(page.getByRole("main").getByRole("status")).toHaveText(
-    "1 project",
+    "2 projects",
   );
   await expect(
-    page.getByRole("heading", { name: "ShopyOnline", exact: true }),
-  ).toHaveCount(0);
+    page.getByRole("heading", { name: "KothaOps", exact: true }),
+  ).toBeVisible();
   await expect(
     page.getByRole("link", { name: /Live demo/ }),
   ).toHaveAttribute("href", "https://eid-cricket-fest.vercel.app/");
-  await page.getByRole("link", { name: "Inside the project" }).click();
+  await page.getByRole("link", { name: "Inside the project" }).first().click();
   await expect(
     page.getByText("Revision ordering resets", { exact: false }),
   ).toBeVisible();
   await expect(
     page.getByRole("link", { name: "Live demo" }),
   ).toHaveAttribute("href", "https://eid-cricket-fest.vercel.app/");
-  const removed = await page.goto("/work/heart-disease-ml");
+  const removed = await page.goto("/work/shopyonline");
   expect(removed?.status()).toBe(404);
 });
 test("journey filters separate unknown dates and place selection works", async ({
@@ -99,7 +99,7 @@ test("core routes have no horizontal overflow or serious accessibility violation
     "/",
     "/about",
     "/work",
-    "/work/shopyonline",
+    "/work/kothaops",
     "/journey",
     "/resume",
   ]) {

@@ -23,7 +23,7 @@ test("phone homepage groups every chapter without changing desktop visibility", 
   await work.focus();
   await page.keyboard.press("Enter");
   await expect(work).toHaveAttribute("aria-expanded", "true");
-  for (const title of ["Eid Cricket Fest", "ShopyOnline"]) {
+  for (const title of ["Eid Cricket Fest", "KothaOps"]) {
     await expect(
       page.getByRole("heading", { name: title, exact: true }),
     ).toBeVisible();
